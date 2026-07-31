@@ -1,0 +1,27 @@
+FOCUS — interactive extraction of ontology subsets in the browser
+Copyright 2026 Institute of Software Systems of the National Academy of
+Sciences of Ukraine (ISS NASU)
+
+This product includes software developed at the Institute of Software Systems
+of the National Academy of Sciences of Ukraine (http://www.isofts.kiev.ua/).
+
+Licensed under the Apache License, Version 2.0. See the LICENSE file.
+
+--------------------------------------------------------------------------
+Third-party components redistributed in this repository
+--------------------------------------------------------------------------
+
+vendor/oxigraph/ — Oxigraph WebAssembly build (web.js, web_bg.wasm, web.d.ts)
+    https://github.com/oxigraph/oxigraph
+    Copyright Oxigraph contributors
+    Licensed under MIT OR Apache-2.0.
+
+vendor/vis-network/ — vis-network 9.1.9 (vis-network.min.js, vis-network.min.css)
+    https://github.com/visjs/vis-network
+    Copyright 2010-2018 Almende B.V.; 2019-onward vis.js contributors
+    Licensed under Apache-2.0 OR MIT. License texts are included as
+    vendor/vis-network/LICENSE-APACHE-2.0 and vendor/vis-network/LICENSE-MIT.
+
+test/fixtures/ — reference ontologies used by the test suite only; they are
+    not part of the distributed tool and retain the rights of their
+    respective authors.

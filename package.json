@@ -1,0 +1,11 @@
+{
+  "name": "focus",
+  "private": true,
+  "type": "module",
+  "description": "ФОКУС — інтерактивний відбір підмножини OWL/RDF-онтологій у браузері (без бекенду, без бандлера)",
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "license": "Apache-2.0",
+  "author": "Institute of Software Systems, NAS of Ukraine"
+}

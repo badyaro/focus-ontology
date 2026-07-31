@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+*.log
+
+# Внутрішні матеріали (авторські права ІПС НАНУ), не для публічного репозиторію
+# Internal materials (ISS NASU copyright filing), not part of the public repository
+private/
