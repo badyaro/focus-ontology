@@ -1,0 +1,222 @@
+# Sample ontology for the FOCUS test suite.
+# Небольша синтетична онтологія наукових публікацій, створена спеціально для
+# тестів ФОКУСа: класи, підкласи, властивості, екземпляри, двомовні мітки,
+# skos:definition. Авторська, поширюється на умовах Apache-2.0 разом із кодом.
+#
+# Synthetic scholarly-publishing ontology written for the FOCUS test suite.
+# Original work, distributed under Apache-2.0 together with the code.
+
+@prefix ex:   <https://example.org/focus/sample#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/focus/sample> a owl:Ontology ;
+    rdfs:label "FOCUS sample ontology"@en ;
+    rdfs:label "Зразкова онтологія ФОКУСа"@uk ;
+    rdfs:comment "Synthetic fixture: scholarly publications, people, organizations."@en .
+
+### Classes ###############################################################
+
+ex:Work a owl:Class ;
+    rdfs:label "Work"@en ;
+    rdfs:label "Твір"@uk ;
+    skos:definition "Any intellectual output that can be cited."@en .
+
+ex:Publication a owl:Class ;
+    rdfs:subClassOf ex:Work ;
+    rdfs:label "Publication"@en ;
+    rdfs:label "Публікація"@uk ;
+    skos:definition "A work released through a publishing venue."@en .
+
+ex:Article a owl:Class ;
+    rdfs:subClassOf ex:Publication ;
+    rdfs:label "Journal article"@en ;
+    rdfs:label "Стаття в журналі"@uk ;
+    skos:definition "A publication that appears in a periodical."@en .
+
+ex:ConferencePaper a owl:Class ;
+    rdfs:subClassOf ex:Publication ;
+    rdfs:label "Conference paper"@en ;
+    rdfs:label "Доповідь на конференції"@uk .
+
+ex:BookChapter a owl:Class ;
+    rdfs:subClassOf ex:Publication ;
+    rdfs:label "Book chapter"@en ;
+    rdfs:label "Розділ книги"@uk .
+
+ex:Dataset a owl:Class ;
+    rdfs:subClassOf ex:Work ;
+    rdfs:label "Dataset"@en ;
+    rdfs:label "Набір даних"@uk ;
+    skos:definition "A structured collection of data published as a citable unit."@en .
+
+ex:SoftwareTool a owl:Class ;
+    rdfs:subClassOf ex:Work ;
+    rdfs:label "Software tool"@en ;
+    rdfs:label "Програмний засіб"@uk .
+
+ex:Agent a owl:Class ;
+    rdfs:label "Agent"@en ;
+    rdfs:label "Агент"@uk .
+
+ex:Person a owl:Class ;
+    rdfs:subClassOf ex:Agent ;
+    rdfs:label "Person"@en ;
+    rdfs:label "Особа"@uk .
+
+ex:Researcher a owl:Class ;
+    rdfs:subClassOf ex:Person ;
+    rdfs:label "Researcher"@en ;
+    rdfs:label "Дослідник"@uk ;
+    skos:definition "A person who produces scholarly works."@en .
+
+ex:Organization a owl:Class ;
+    rdfs:subClassOf ex:Agent ;
+    rdfs:label "Organization"@en ;
+    rdfs:label "Організація"@uk .
+
+ex:ResearchInstitute a owl:Class ;
+    rdfs:subClassOf ex:Organization ;
+    rdfs:label "Research institute"@en ;
+    rdfs:label "Науково-дослідний інститут"@uk .
+
+ex:University a owl:Class ;
+    rdfs:subClassOf ex:Organization ;
+    rdfs:label "University"@en ;
+    rdfs:label "Університет"@uk .
+
+ex:Topic a owl:Class ;
+    rdfs:label "Research topic"@en ;
+    rdfs:label "Тема досліджень"@uk ;
+    skos:definition "A subject area a work contributes to."@en .
+
+### Properties ############################################################
+
+ex:authorOf a owl:ObjectProperty ;
+    rdfs:domain ex:Person ;
+    rdfs:range ex:Work ;
+    rdfs:label "author of"@en ;
+    rdfs:label "автор твору"@uk .
+
+ex:affiliatedWith a owl:ObjectProperty ;
+    rdfs:domain ex:Person ;
+    rdfs:range ex:Organization ;
+    rdfs:label "affiliated with"@en ;
+    rdfs:label "афілійований з"@uk .
+
+ex:cites a owl:ObjectProperty ;
+    rdfs:domain ex:Work ;
+    rdfs:range ex:Work ;
+    rdfs:label "cites"@en ;
+    rdfs:label "цитує"@uk .
+
+ex:hasTopic a owl:ObjectProperty ;
+    rdfs:domain ex:Work ;
+    rdfs:range ex:Topic ;
+    rdfs:label "has topic"@en ;
+    rdfs:label "має тему"@uk .
+
+ex:publishedIn a owl:DatatypeProperty ;
+    rdfs:domain ex:Publication ;
+    rdfs:range xsd:gYear ;
+    rdfs:label "published in"@en ;
+    rdfs:label "рік видання"@uk .
+
+### Instances #############################################################
+
+ex:kb-primer a ex:Article ;
+    rdfs:label "A primer on knowledge graphs"@en ;
+    rdfs:label "Вступ до графів знань"@uk ;
+    skos:definition "Introductory survey used as a citation target in tests."@en ;
+    ex:publishedIn "2019"^^xsd:gYear ;
+    ex:hasTopic ex:KnowledgeGraphs ;
+    ex:cites ex:owl-foundations .
+
+ex:owl-foundations a ex:Article ;
+    rdfs:label "Foundations of the OWL language"@en ;
+    rdfs:label "Основи мови OWL"@uk ;
+    ex:publishedIn "2004"^^xsd:gYear ;
+    ex:hasTopic ex:OntologyEngineering .
+
+ex:subset-extraction a ex:ConferencePaper ;
+    rdfs:label "Extracting task-relevant ontology subsets"@en ;
+    rdfs:label "Відбір релевантних задачі фрагментів онтології"@uk ;
+    skos:definition "Method paper on narrowing a large ontology to a working subset."@en ;
+    ex:publishedIn "2023"^^xsd:gYear ;
+    ex:hasTopic ex:OntologyEngineering ;
+    ex:cites ex:kb-primer ;
+    ex:cites ex:owl-foundations .
+
+ex:graph-ui-chapter a ex:BookChapter ;
+    rdfs:label "Interactive graph interfaces"@en ;
+    rdfs:label "Інтерактивні графові інтерфейси"@uk ;
+    ex:publishedIn "2021"^^xsd:gYear ;
+    ex:hasTopic ex:Visualization .
+
+ex:termbase-2024 a ex:Dataset ;
+    rdfs:label "Bilingual terminology base"@en ;
+    rdfs:label "Двомовна термінологічна база"@uk ;
+    ex:publishedIn "2024"^^xsd:gYear ;
+    ex:hasTopic ex:Terminology .
+
+ex:focus-tool a ex:SoftwareTool ;
+    rdfs:label "Browser-based subset extractor"@en ;
+    rdfs:label "Браузерний відбирач підмножин"@uk ;
+    skos:definition "Reference software artefact accompanying the method paper."@en ;
+    ex:hasTopic ex:OntologyEngineering ;
+    ex:cites ex:subset-extraction .
+
+ex:o-melnyk a ex:Researcher ;
+    rdfs:label "O. Melnyk"@en ;
+    rdfs:label "О. Мельник"@uk ;
+    ex:authorOf ex:subset-extraction ;
+    ex:authorOf ex:focus-tool ;
+    ex:affiliatedWith ex:inst-software .
+
+ex:i-kovalenko a ex:Researcher ;
+    rdfs:label "I. Kovalenko"@en ;
+    rdfs:label "І. Коваленко"@uk ;
+    ex:authorOf ex:kb-primer ;
+    ex:authorOf ex:termbase-2024 ;
+    ex:affiliatedWith ex:inst-software .
+
+ex:m-schneider a ex:Researcher ;
+    rdfs:label "M. Schneider"@en ;
+    rdfs:label "М. Шнайдер"@uk ;
+    ex:authorOf ex:owl-foundations ;
+    ex:affiliatedWith ex:univ-north .
+
+ex:a-dubois a ex:Person ;
+    rdfs:label "A. Dubois"@en ;
+    rdfs:label "А. Дюбуа"@uk ;
+    ex:authorOf ex:graph-ui-chapter ;
+    ex:affiliatedWith ex:univ-north .
+
+ex:inst-software a ex:ResearchInstitute ;
+    rdfs:label "Institute of Software Research"@en ;
+    rdfs:label "Інститут програмних досліджень"@uk ;
+    skos:definition "Fictional institute used as an affiliation in the fixture."@en .
+
+ex:univ-north a ex:University ;
+    rdfs:label "Northern University"@en ;
+    rdfs:label "Північний університет"@uk .
+
+ex:KnowledgeGraphs a ex:Topic ;
+    rdfs:label "Knowledge graphs"@en ;
+    rdfs:label "Графи знань"@uk .
+
+ex:OntologyEngineering a ex:Topic ;
+    rdfs:label "Ontology engineering"@en ;
+    rdfs:label "Інженерія онтологій"@uk ;
+    skos:definition "Design, reuse and maintenance of ontologies."@en .
+
+ex:Visualization a ex:Topic ;
+    rdfs:label "Information visualization"@en ;
+    rdfs:label "Візуалізація інформації"@uk .
+
+ex:Terminology a ex:Topic ;
+    rdfs:label "Terminology"@en ;
+    rdfs:label "Термінознавство"@uk .

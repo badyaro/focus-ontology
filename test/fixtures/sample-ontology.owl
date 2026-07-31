@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:its="http://www.w3.org/2005/11/its">
+	<rdf:Description rdf:about="https://example.org/focus/sample#Terminology">
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">Термінознавство</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">Terminology</label>
+		<rdf:type rdf:resource="https://example.org/focus/sample#Topic"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#Visualization">
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">Візуалізація інформації</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">Information visualization</label>
+		<rdf:type rdf:resource="https://example.org/focus/sample#Topic"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#OntologyEngineering">
+		<definition xmlns="http://www.w3.org/2004/02/skos/core#" xml:lang="en">Design, reuse and maintenance of ontologies.</definition>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">Інженерія онтологій</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">Ontology engineering</label>
+		<rdf:type rdf:resource="https://example.org/focus/sample#Topic"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#KnowledgeGraphs">
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">Графи знань</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">Knowledge graphs</label>
+		<rdf:type rdf:resource="https://example.org/focus/sample#Topic"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#univ-north">
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">Північний університет</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">Northern University</label>
+		<rdf:type rdf:resource="https://example.org/focus/sample#University"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#inst-software">
+		<definition xmlns="http://www.w3.org/2004/02/skos/core#" xml:lang="en">Fictional institute used as an affiliation in the fixture.</definition>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">Інститут програмних досліджень</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">Institute of Software Research</label>
+		<rdf:type rdf:resource="https://example.org/focus/sample#ResearchInstitute"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#a-dubois">
+		<affiliatedWith xmlns="https://example.org/focus/sample#" rdf:resource="https://example.org/focus/sample#univ-north"/>
+		<authorOf xmlns="https://example.org/focus/sample#" rdf:resource="https://example.org/focus/sample#graph-ui-chapter"/>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">А. Дюбуа</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">A. Dubois</label>
+		<rdf:type rdf:resource="https://example.org/focus/sample#Person"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#m-schneider">
+		<affiliatedWith xmlns="https://example.org/focus/sample#" rdf:resource="https://example.org/focus/sample#univ-north"/>
+		<authorOf xmlns="https://example.org/focus/sample#" rdf:resource="https://example.org/focus/sample#owl-foundations"/>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">М. Шнайдер</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">M. Schneider</label>
+		<rdf:type rdf:resource="https://example.org/focus/sample#Researcher"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#i-kovalenko">
+		<affiliatedWith xmlns="https://example.org/focus/sample#" rdf:resource="https://example.org/focus/sample#inst-software"/>
+		<authorOf xmlns="https://example.org/focus/sample#" rdf:resource="https://example.org/focus/sample#termbase-2024"/>
+		<authorOf xmlns="https://example.org/focus/sample#" rdf:resource="https://example.org/focus/sample#kb-primer"/>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">І. Коваленко</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">I. Kovalenko</label>
+		<rdf:type rdf:resource="https://example.org/focus/sample#Researcher"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#o-melnyk">
+		<affiliatedWith xmlns="https://example.org/focus/sample#" rdf:resource="https://example.org/focus/sample#inst-software"/>
+		<authorOf xmlns="https://example.org/focus/sample#" rdf:resource="https://example.org/focus/sample#focus-tool"/>
+		<authorOf xmlns="https://example.org/focus/sample#" rdf:resource="https://example.org/focus/sample#subset-extraction"/>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">О. Мельник</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">O. Melnyk</label>
+		<rdf:type rdf:resource="https://example.org/focus/sample#Researcher"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#focus-tool">
+		<cites xmlns="https://example.org/focus/sample#" rdf:resource="https://example.org/focus/sample#subset-extraction"/>
+		<hasTopic xmlns="https://example.org/focus/sample#" rdf:resource="https://example.org/focus/sample#OntologyEngineering"/>
+		<definition xmlns="http://www.w3.org/2004/02/skos/core#" xml:lang="en">Reference software artefact accompanying the method paper.</definition>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">Браузерний відбирач підмножин</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">Browser-based subset extractor</label>
+		<rdf:type rdf:resource="https://example.org/focus/sample#SoftwareTool"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#termbase-2024">
+		<hasTopic xmlns="https://example.org/focus/sample#" rdf:resource="https://example.org/focus/sample#Terminology"/>
+		<publishedIn xmlns="https://example.org/focus/sample#" rdf:datatype="http://www.w3.org/2001/XMLSchema#gYear">2024</publishedIn>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">Двомовна термінологічна база</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">Bilingual terminology base</label>
+		<rdf:type rdf:resource="https://example.org/focus/sample#Dataset"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#graph-ui-chapter">
+		<hasTopic xmlns="https://example.org/focus/sample#" rdf:resource="https://example.org/focus/sample#Visualization"/>
+		<publishedIn xmlns="https://example.org/focus/sample#" rdf:datatype="http://www.w3.org/2001/XMLSchema#gYear">2021</publishedIn>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">Інтерактивні графові інтерфейси</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">Interactive graph interfaces</label>
+		<rdf:type rdf:resource="https://example.org/focus/sample#BookChapter"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#subset-extraction">
+		<cites xmlns="https://example.org/focus/sample#" rdf:resource="https://example.org/focus/sample#owl-foundations"/>
+		<cites xmlns="https://example.org/focus/sample#" rdf:resource="https://example.org/focus/sample#kb-primer"/>
+		<hasTopic xmlns="https://example.org/focus/sample#" rdf:resource="https://example.org/focus/sample#OntologyEngineering"/>
+		<publishedIn xmlns="https://example.org/focus/sample#" rdf:datatype="http://www.w3.org/2001/XMLSchema#gYear">2023</publishedIn>
+		<definition xmlns="http://www.w3.org/2004/02/skos/core#" xml:lang="en">Method paper on narrowing a large ontology to a working subset.</definition>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">Відбір релевантних задачі фрагментів онтології</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">Extracting task-relevant ontology subsets</label>
+		<rdf:type rdf:resource="https://example.org/focus/sample#ConferencePaper"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#owl-foundations">
+		<hasTopic xmlns="https://example.org/focus/sample#" rdf:resource="https://example.org/focus/sample#OntologyEngineering"/>
+		<publishedIn xmlns="https://example.org/focus/sample#" rdf:datatype="http://www.w3.org/2001/XMLSchema#gYear">2004</publishedIn>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">Основи мови OWL</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">Foundations of the OWL language</label>
+		<rdf:type rdf:resource="https://example.org/focus/sample#Article"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#kb-primer">
+		<cites xmlns="https://example.org/focus/sample#" rdf:resource="https://example.org/focus/sample#owl-foundations"/>
+		<hasTopic xmlns="https://example.org/focus/sample#" rdf:resource="https://example.org/focus/sample#KnowledgeGraphs"/>
+		<publishedIn xmlns="https://example.org/focus/sample#" rdf:datatype="http://www.w3.org/2001/XMLSchema#gYear">2019</publishedIn>
+		<definition xmlns="http://www.w3.org/2004/02/skos/core#" xml:lang="en">Introductory survey used as a citation target in tests.</definition>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">Вступ до графів знань</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">A primer on knowledge graphs</label>
+		<rdf:type rdf:resource="https://example.org/focus/sample#Article"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#publishedIn">
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">рік видання</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">published in</label>
+		<range xmlns="http://www.w3.org/2000/01/rdf-schema#" rdf:resource="http://www.w3.org/2001/XMLSchema#gYear"/>
+		<domain xmlns="http://www.w3.org/2000/01/rdf-schema#" rdf:resource="https://example.org/focus/sample#Publication"/>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#hasTopic">
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">має тему</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">has topic</label>
+		<range xmlns="http://www.w3.org/2000/01/rdf-schema#" rdf:resource="https://example.org/focus/sample#Topic"/>
+		<domain xmlns="http://www.w3.org/2000/01/rdf-schema#" rdf:resource="https://example.org/focus/sample#Work"/>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#cites">
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">цитує</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">cites</label>
+		<range xmlns="http://www.w3.org/2000/01/rdf-schema#" rdf:resource="https://example.org/focus/sample#Work"/>
+		<domain xmlns="http://www.w3.org/2000/01/rdf-schema#" rdf:resource="https://example.org/focus/sample#Work"/>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#affiliatedWith">
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">афілійований з</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">affiliated with</label>
+		<range xmlns="http://www.w3.org/2000/01/rdf-schema#" rdf:resource="https://example.org/focus/sample#Organization"/>
+		<domain xmlns="http://www.w3.org/2000/01/rdf-schema#" rdf:resource="https://example.org/focus/sample#Person"/>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#authorOf">
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">автор твору</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">author of</label>
+		<range xmlns="http://www.w3.org/2000/01/rdf-schema#" rdf:resource="https://example.org/focus/sample#Work"/>
+		<domain xmlns="http://www.w3.org/2000/01/rdf-schema#" rdf:resource="https://example.org/focus/sample#Person"/>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#Topic">
+		<definition xmlns="http://www.w3.org/2004/02/skos/core#" xml:lang="en">A subject area a work contributes to.</definition>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">Тема досліджень</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">Research topic</label>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#University">
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">Університет</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">University</label>
+		<subClassOf xmlns="http://www.w3.org/2000/01/rdf-schema#" rdf:resource="https://example.org/focus/sample#Organization"/>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#ResearchInstitute">
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">Науково-дослідний інститут</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">Research institute</label>
+		<subClassOf xmlns="http://www.w3.org/2000/01/rdf-schema#" rdf:resource="https://example.org/focus/sample#Organization"/>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#Organization">
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">Організація</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">Organization</label>
+		<subClassOf xmlns="http://www.w3.org/2000/01/rdf-schema#" rdf:resource="https://example.org/focus/sample#Agent"/>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#Researcher">
+		<definition xmlns="http://www.w3.org/2004/02/skos/core#" xml:lang="en">A person who produces scholarly works.</definition>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">Дослідник</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">Researcher</label>
+		<subClassOf xmlns="http://www.w3.org/2000/01/rdf-schema#" rdf:resource="https://example.org/focus/sample#Person"/>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#Person">
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">Особа</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">Person</label>
+		<subClassOf xmlns="http://www.w3.org/2000/01/rdf-schema#" rdf:resource="https://example.org/focus/sample#Agent"/>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#Agent">
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">Агент</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">Agent</label>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#SoftwareTool">
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">Програмний засіб</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">Software tool</label>
+		<subClassOf xmlns="http://www.w3.org/2000/01/rdf-schema#" rdf:resource="https://example.org/focus/sample#Work"/>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#Dataset">
+		<definition xmlns="http://www.w3.org/2004/02/skos/core#" xml:lang="en">A structured collection of data published as a citable unit.</definition>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">Набір даних</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">Dataset</label>
+		<subClassOf xmlns="http://www.w3.org/2000/01/rdf-schema#" rdf:resource="https://example.org/focus/sample#Work"/>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#BookChapter">
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">Розділ книги</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">Book chapter</label>
+		<subClassOf xmlns="http://www.w3.org/2000/01/rdf-schema#" rdf:resource="https://example.org/focus/sample#Publication"/>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#ConferencePaper">
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">Доповідь на конференції</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">Conference paper</label>
+		<subClassOf xmlns="http://www.w3.org/2000/01/rdf-schema#" rdf:resource="https://example.org/focus/sample#Publication"/>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#Article">
+		<definition xmlns="http://www.w3.org/2004/02/skos/core#" xml:lang="en">A publication that appears in a periodical.</definition>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">Стаття в журналі</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">Journal article</label>
+		<subClassOf xmlns="http://www.w3.org/2000/01/rdf-schema#" rdf:resource="https://example.org/focus/sample#Publication"/>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#Publication">
+		<definition xmlns="http://www.w3.org/2004/02/skos/core#" xml:lang="en">A work released through a publishing venue.</definition>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">Публікація</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">Publication</label>
+		<subClassOf xmlns="http://www.w3.org/2000/01/rdf-schema#" rdf:resource="https://example.org/focus/sample#Work"/>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample#Work">
+		<definition xmlns="http://www.w3.org/2004/02/skos/core#" xml:lang="en">Any intellectual output that can be cited.</definition>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">Твір</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">Work</label>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+	</rdf:Description>
+	<rdf:Description rdf:about="https://example.org/focus/sample">
+		<comment xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">Synthetic fixture: scholarly publications, people, organizations.</comment>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="uk">Зразкова онтологія ФОКУСа</label>
+		<label xmlns="http://www.w3.org/2000/01/rdf-schema#" xml:lang="en">FOCUS sample ontology</label>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+	</rdf:Description>
+</rdf:RDF>

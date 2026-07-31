@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Fixture with one deliberately malformed IRI ("broken iri with spaces").
+  Ontologies in the wild regularly contain a few such IRIs; FOCUS must fall
+  back to lenient parsing instead of refusing the whole file.
+
+  Фікстура з навмисно побитим IRI: «дикі» онтології регулярно містять
+  поодинокі некоректні IRI, і ФОКУС має деградувати до lenient-парсингу,
+  а не відмовлятись від усього файлу.
+-->
+<rdf:RDF
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:ex="https://example.org/focus/broken#"
+>
+  <owl:Class rdf:about="https://example.org/focus/broken#Device">
+    <rdfs:label xml:lang="en">Device</rdfs:label>
+    <rdfs:label xml:lang="uk">Пристрій</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://example.org/focus/broken#Sensor">
+    <rdfs:label xml:lang="en">Sensor</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/focus/broken#Device"/>
+  </owl:Class>
+
+  <!-- The offending statement: the object IRI contains spaces. -->
+  <owl:Class rdf:about="https://example.org/focus/broken#Thermometer">
+    <rdfs:label xml:lang="en">Thermometer</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/focus/broken iri with spaces"/>
+  </owl:Class>
+
+  <ex:Sensor rdf:about="https://example.org/focus/broken#sensor-01">
+    <rdfs:label xml:lang="en">Sensor #01</rdfs:label>
+  </ex:Sensor>
+</rdf:RDF>
