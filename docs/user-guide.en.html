@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>FOCUS — User Guide</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">FOCUS — User Guide</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#focus-user-guide" id="toc-focus-user-guide">FOCUS — User
+Guide</a>
+<ul>
+<li><a href="#what-focus-is" id="toc-what-focus-is">1. What FOCUS
+is</a></li>
+<li><a href="#quick-start" id="toc-quick-start">2. Quick start</a></li>
+<li><a href="#loading-an-ontology" id="toc-loading-an-ontology">3.
+Loading an ontology</a></li>
+<li><a href="#the-interface" id="toc-the-interface">4. The
+interface</a></li>
+<li><a href="#selecting-a-subset-the-eight-operations"
+id="toc-selecting-a-subset-the-eight-operations">5. Selecting a subset:
+the eight operations</a></li>
+<li><a href="#inspecting-relations" id="toc-inspecting-relations">6.
+Inspecting relations</a></li>
+<li><a href="#saving-your-result" id="toc-saving-your-result">7. Saving
+your result</a></li>
+<li><a href="#session-sets" id="toc-session-sets">8. Session
+sets</a></li>
+<li><a href="#interface-language" id="toc-interface-language">9.
+Interface language</a></li>
+<li><a href="#limitations-and-known-issues"
+id="toc-limitations-and-known-issues">10. Limitations and known
+issues</a></li>
+<li><a href="#a-full-worked-example" id="toc-a-full-worked-example">11.
+A full worked example</a></li>
+<li><a href="#faq" id="toc-faq">12. FAQ</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="focus-user-guide">FOCUS — User Guide</h1>
+<h2 id="what-focus-is">1. What FOCUS is</h2>
+<p>FOCUS is a browser tool for picking a relevant subset out of a large
+OWL/RDF ontology. You load a knowledge structure — classes, instances,
+properties and the relations between them — and use the graph view to
+select the part of it you actually need: a group of related classes, an
+instance and its neighbours, everything connected to a concept by a
+specific relation, and so on. The result can be saved either as a plain
+list of concepts (a “task thesaurus”) or as a real sub-ontology
+extracted from the source file.</p>
+<p>Typical tasks: preparing a small, readable fragment of a large
+ontology for a presentation or an article; building a working thesaurus
+for a specific project out of a much larger reference ontology; checking
+what relations exist between a handful of concepts before modelling them
+further; cutting a large third-party ontology down to the part relevant
+to your domain.</p>
+<p>The key property of FOCUS: <strong>it runs entirely in the
+browser</strong>. There is no server component, no upload step, and no
+backend at all. The moment you choose a file, it is read and parsed
+locally by your browser; nothing is ever sent anywhere over the network.
+You can verify this yourself — disconnect from the network after the
+page has loaded once, and FOCUS keeps working with any file you open.
+This also means your ontology never leaves your machine, which matters
+if it contains sensitive or unpublished material.</p>
+<h2 id="quick-start">2. Quick start</h2>
+<p>FOCUS is a static page, but it uses ES modules and WebAssembly, which
+browsers refuse to load from a <code>file://</code> URL. Serve the folder
+instead — for example <code>python3 -m http.server 8000</code> inside the
+FOCUS directory, then open <code>http://localhost:8000/</code> — or use a
+published copy of the page.</p>
+<ol type="1">
+<li>Open the FOCUS page in your browser.</li>
+<li>Next to <strong>“File (owl / rdf / ttl / jsonld)”</strong>, click
+the file field and choose your ontology file, then click
+<strong>“Load”</strong>.</li>
+<li>Wait for the status line to show <strong>“Loaded: N nodes, M
+edges.”</strong> — the graph appears in the main panel.</li>
+<li>Right-click a node you are interested in to open the operations
+menu, and build up a selection using the eight available operations (see
+section 5).</li>
+<li>Check the <strong>“Selected (N)”</strong> panel on the right to
+confirm what you have picked.</li>
+<li>Open <strong>“Save selection”</strong>, choose a mode and a format,
+optionally give the set a name, and click <strong>“Save”</strong> — the
+file downloads through your browser’s normal download mechanism.</li>
+</ol>
+<h2 id="loading-an-ontology">3. Loading an ontology</h2>
+<p>The file picker accepts the following extensions: <code>.owl</code>,
+<code>.rdf</code>, <code>.xml</code>, <code>.ttl</code>,
+<code>.turtle</code>, <code>.jsonld</code>, <code>.json</code>,
+<code>.nt</code>, <code>.n3</code>. FOCUS does not inspect the file’s
+content to decide its format — it looks only at the extension:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Extension(s)</th>
+<th>Interpreted as</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>.owl</code>, <code>.rdf</code>, <code>.xml</code></td>
+<td>RDF/XML</td>
+</tr>
+<tr class="even">
+<td><code>.ttl</code>, <code>.turtle</code></td>
+<td>Turtle</td>
+</tr>
+<tr class="odd">
+<td><code>.jsonld</code>, <code>.json</code></td>
+<td>JSON-LD</td>
+</tr>
+<tr class="even">
+<td><code>.nt</code></td>
+<td>N-Triples</td>
+</tr>
+<tr class="odd">
+<td><code>.n3</code></td>
+<td>Notation3</td>
+</tr>
+<tr class="even">
+<td>anything else</td>
+<td>RDF/XML (default fallback)</td>
+</tr>
+</tbody>
+</table>
+<p>Because of this, renaming a file to the wrong extension (e.g. saving
+a Turtle file as <code>.rdf</code>) will make FOCUS try to parse it as
+the wrong format and it will fail. Keep the extension that matches the
+actual serialization.</p>
+<p>When you click <strong>“Load”</strong>, the status line shows
+<strong>“Parsing file”<filename>“…”</strong>, then either
+<strong>“Loaded: N nodes, M edges.”</strong> on success, or
+<strong>“Parse error: <message>”</strong> if the file could not be read
+at all.</p>
+<p>FOCUS actually tries parsing twice. First it parses strictly; if that
+fails, it retries in a <strong>lenient mode</strong> that tolerates
+certain malformed constructs (a handful of broken IRIs are common in
+ontologies pulled from varied sources) instead of rejecting the whole
+file. If the lenient retry succeeds, you get the graph, but also a
+warning banner under the status line:</p>
+<blockquote>
+<p>“Parsing ran in lenient mode: an error was detected (”<message>“).
+Some triples may have been silently skipped — the exact number of
+skipped triples is unknown, the parsing library does not report it.
+Parsed: N nodes, M edges.”</p>
+</blockquote>
+<p>Take this warning seriously: it means your file had a problem serious
+enough to break strict parsing, and some data may be silently missing
+from what you see. If the count of nodes and edges looks noticeably
+smaller than you expect, or specific concepts you know should be present
+are missing, that is consistent with lenient-mode loss. There is no way
+for FOCUS to tell you exactly what was skipped — only the parsing
+library knows, and it does not report it. If you can, fix the source
+file and reload it to get a clean, strictly-parsed result instead of
+relying on the lenient fallback.</p>
+<p>Only when even the lenient retry fails does FOCUS report a hard parse
+error and refuse to display anything.</p>
+<p>There is no built-in limit on how large a file you can choose in the
+file picker — see section 10 for the practical constraints on very large
+ontologies once they are loaded.</p>
+<h2 id="the-interface">4. The interface</h2>
+<p>The page is organized into a header, the graph area, and a right-hand
+column of panels.</p>
+<p><strong>Header.</strong> Shows the title, a one-line description, and
+the language switch (<code>UK</code> / <code>EN</code> buttons — see
+section 9). Below that: the file field and <strong>“Load”</strong>
+button, and the <strong>“Node labels”</strong> control with two buttons,
+<strong>“Always”</strong> and <strong>“On click”</strong> (see below).
+Under the controls is the status line, and — when relevant — the yellow
+warning banner described in section 3.</p>
+<p><strong>Graph area.</strong> The main panel where the ontology is
+drawn as a node-and-edge diagram. Before a file is loaded it shows the
+placeholder text “The graph will appear here after loading a file.”
+Nodes are laid out automatically using a physics-based algorithm (a
+“force-directed layout”: nodes push each other apart while connected
+nodes are pulled together, so the graph settles into a readable shape on
+its own). In the top-right corner of the graph area there is a
+fullscreen button (see below).</p>
+<p><strong>Legend</strong>, directly under the graph, explains the
+visual encoding:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Marker</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Blue square</td>
+<td>class (<code>legend_class</code>: “class”)</td>
+</tr>
+<tr class="even">
+<td>Green circle</td>
+<td>instance (<code>legend_instance</code>: “instance”)</td>
+</tr>
+<tr class="odd">
+<td>Amber/yellow triangle</td>
+<td>property (<code>legend_property</code>: “property”)</td>
+</tr>
+<tr class="even">
+<td>Red circle outline</td>
+<td>selected (<code>legend_selected</code>: “selected”)</td>
+</tr>
+<tr class="odd">
+<td>Purple dashed circle outline</td>
+<td>current concept (<code>legend_current</code>: “current
+concept”)</td>
+</tr>
+</tbody>
+</table>
+<p>Note that “selected” and “current concept” are outlines drawn around
+a node, not separate shapes — a node keeps its class/instance/property
+shape and color, and gains a red or purple outline on top of it
+depending on its state. A node can be both selected (red outline) and
+the current concept (purple dashed outline) at the same time.</p>
+<p><strong>“Current concept” panel.</strong> Sits at the top of the
+right column. Before you click anything it shows the placeholder: “Click
+a node in the graph to see its properties (incl. relations). Right-click
+opens the operations context menu.” Clicking a node makes it the current
+concept and fills this panel with its <strong>“Attributes”</strong>, its
+<strong>“Outgoing relations (N)”</strong>, and its <strong>“Incoming
+relations (N)”</strong>. Clicking an edge instead opens a small
+<strong>“Relation”</strong> panel showing the relation’s
+<strong>“Type:”</strong>.</p>
+<p><strong>“Selected (N)” panel.</strong> Lists every node currently in
+your selection. Each row lets you click the label to jump to that node
+in the graph, or click the “×” next to it to remove just that node from
+the selection. A <strong>“Clear”</strong> button empties the whole
+selection at once. Below the list is a toggle button, <strong>“Show only
+selected”</strong>, which filters the graph down to selected nodes and
+the edges between them; once active it turns into <strong>“Show full
+graph”</strong> to switch back. If the list is empty, it shows “Nothing
+selected.”</p>
+<p><strong>“Relations among selected” panel.</strong> Hidden until you
+run operation 7 or 8 from the context menu (section 6). Shows either the
+relations found or “No relations found.”</p>
+<p><strong>“Save selection” panel.</strong> Where you export your
+current selection — see section 7.</p>
+<p><strong>“Sets from this session” panel.</strong> Lists sets you have
+saved during the current browser tab session — see section 8.</p>
+<p><strong>Node labels: “Always” vs. “On click”.</strong> This toggle
+controls whether node labels (the text names of
+classes/instances/properties) are drawn directly on the graph at all
+times (“Always”), or hidden by default. In both modes, hovering the
+mouse over a node always shows its label and kind as a tooltip — the “On
+click” mode does not mean labels appear only when you click a node,
+despite the name; it only means they are not drawn permanently on the
+canvas. Use “Always” for a small, sparse graph where labels do not
+overlap; switch to “On click” (relying on hover tooltips) for a dense
+graph where permanent labels would clutter the view.</p>
+<p><strong>Fullscreen mode.</strong> The button in the top-right corner
+of the graph area expands the graph to fill the entire browser window
+(title “Expand to full screen”); clicking it again, or pressing
+<code>Escape</code>, returns to the normal layout (title “Exit full
+screen”). Use this when working with a large graph where the normal
+panel is too small to navigate comfortably.</p>
+<h2 id="selecting-a-subset-the-eight-operations">5. Selecting a subset:
+the eight operations</h2>
+<p>Right-clicking a node opens a context menu with eight numbered
+operations. The menu header shows either <strong>“Current concept:
+<label>”</strong> or, if you right-clicked empty space, <strong>“No
+current concept selected”</strong> — in the latter case, operations 1–4
+(which require a current concept) are disabled/greyed out in the menu,
+while operations 5–8 (which only require an existing selection) stay
+available if you already have something selected.</p>
+<p>Two different reference points matter here, and mixing them up is the
+most common source of confusion:</p>
+<ul>
+<li><strong>The current concept</strong> is the single node you
+right-clicked to open the menu (or last clicked to inspect). Operations
+1–4 act on it alone.</li>
+<li><strong>All selected</strong> is the entire contents of the
+“Selected (N)” panel — everything you have accumulated so far.
+Operations 5–8 act on the whole set, not just the current concept.</li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Label</th>
+<th>What it does</th>
+<th>Available when</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>“1. Subclasses of the current concept”</td>
+<td>Selects every node connected to the current concept by a
+<code>subClassOf</code> relation (its direct subclasses)</td>
+<td>a current concept is set</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>“2. Instances of the current concept”</td>
+<td>Selects every node that is a <code>type</code>/instance of the
+current concept</td>
+<td>a current concept is set</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>“3. Related by a specific relation (current) …”</td>
+<td>Opens a submenu of relation types touching the current concept;
+picking one selects all nodes connected to it by that specific
+relation</td>
+<td>a current concept is set</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>“4. Related by any relation (current)”</td>
+<td>Selects every neighbour of the current concept, regardless of
+relation type</td>
+<td>a current concept is set</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>“5. Related by a specific relation (all selected) …”</td>
+<td>Opens a submenu of relation types touching any currently selected
+node; picking one selects all nodes connected to the whole selection by
+that relation</td>
+<td>at least one node is selected</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>“6. Related by any relation (all selected)”</td>
+<td>Selects every neighbour of the entire current selection, by any
+relation</td>
+<td>at least one node is selected</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>“7. Show all relations among selected”</td>
+<td>Does not change the selection — opens the relations panel and
+highlights every edge that connects two selected nodes</td>
+<td>at least one node is selected</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>“8. Show relations of a specific type among selected …”</td>
+<td>Opens a submenu of relation types; does not change the selection —
+shows and highlights only edges of that type between selected nodes</td>
+<td>at least one node is selected</td>
+</tr>
+</tbody>
+</table>
+<p>Operations that open a submenu (3, 5, 8) show the header “Choose
+relation type”; if no relations of any kind are found to list, the
+submenu shows “(no relations found)”. If an operation would apply to an
+empty set of target nodes, FOCUS shows the message “No concepts for this
+operation.” instead of doing nothing silently.</p>
+<p><strong>Toggle behaviour of operations 1–6 — read this
+carefully.</strong> These six operations do not simply add nodes to your
+selection. Each one first computes its target set (e.g. “all subclasses
+of the current concept”), then checks: is <em>every</em> node in that
+target set already selected? If yes, running the operation again
+<strong>deselects all of them</strong>. If no — even if some of them are
+already selected and some are not — it selects the whole target set. In
+practice this means clicking the same menu item twice acts as an on/off
+switch for that particular group of nodes: the first click adds them,
+the second click removes them, letting you experiment with a candidate
+group and back out cleanly without manually unchecking each node.
+Operations 7 and 8 never change the selection, so this toggle behaviour
+does not apply to them.</p>
+<p><strong>Realistic use cases:</strong></p>
+<ul>
+<li>Operation 1 (“Subclasses of the current concept”): you found the
+class “Weapon System” and want to see its immediate subtypes before
+deciding which branch to explore further.</li>
+<li>Operation 2 (“Instances of the current concept”): you have a class
+and want to pull in every concrete instance of it that the ontology
+defines.</li>
+<li>Operation 3: you want only the neighbours connected by one
+particular relation (say, <code>partOf</code>) rather than all relation
+types at once — useful when a node has many different kinds of relations
+and you care about just one.</li>
+<li>Operation 4: quick exploratory expansion — “show me everything
+directly connected to this node, I’ll sort it out visually.”</li>
+<li>Operation 5 / 6: you already built up a working set of several
+classes and want to expand the whole set outward at once (e.g. pull in
+every instance-of relation touching any of the classes you have picked
+so far), rather than repeating operation 1–4 node by node.</li>
+<li>Operation 7: before saving, you want to double-check what relations
+actually exist among the concepts you picked, to make sure the subset is
+coherent.</li>
+<li>Operation 8: same as above, but you only care about one relation
+type, e.g. checking that all your selected classes are indeed linked by
+<code>subClassOf</code> and not by something unrelated.</li>
+</ul>
+<h2 id="inspecting-relations">6. Inspecting relations</h2>
+<p>Operations 7 and 8 are the read-only counterparts to 1–6: instead of
+changing what is selected, they surface the relations that exist
+<em>within</em> your current selection.</p>
+<ul>
+<li><strong>“7. Show all relations among selected”</strong> finds every
+edge in the graph where both endpoints are currently selected,
+highlights those edges in the graph, and lists them in the
+<strong>“Relations among selected”</strong> panel (title “Relations
+among selected”). If none exist, the panel shows “No relations
+found.”</li>
+<li><strong>“8. Show relations of a specific type among selected
+…”</strong> does the same, but first asks you to pick one relation type
+from a submenu, and then shows/highlights only edges of that type.</li>
+</ul>
+<p>You can also inspect a single relation directly: clicking an edge in
+the graph (rather than a node) opens a small detail panel titled
+“Relation”, showing the relation’s “Type:” and its endpoints. This is
+the quickest way to check what a specific edge means without going
+through the context menu at all.</p>
+<p>Both the induced-relations panel and single-edge inspection are
+read-only — neither changes your selection, so you can freely check
+relations and then continue building or trimming your selection with
+operations 1–6.</p>
+<h2 id="saving-your-result">7. Saving your result</h2>
+<p>The <strong>“Save selection”</strong> panel lets you export whatever
+is currently in your selection. Two independent choices determine the
+output: the <strong>mode</strong> (radio buttons “Simple — list of
+concepts (task thesaurus)” or “Complex — knowledge subgraph (owl/rdf)”)
+and the <strong>format</strong> (a dropdown whose options depend on the
+chosen mode). You can optionally type a name into the “Set name” field;
+if you leave it empty, the file is named
+<code>focus_selection</code>.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mode</th>
+<th>Formats available</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Simple</td>
+<td>Text (.txt), JSON (.json), SKOS Turtle (.ttl), SKOS RDF/XML
+(.rdf)</td>
+</tr>
+<tr class="even">
+<td>Complex</td>
+<td>Turtle (.ttl), RDF/XML (.rdf)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Simple mode</strong> never reads from the original ontology
+data — it only uses the node labels and kinds already shown in the
+interface:</p>
+<ul>
+<li><strong>Text (.txt)</strong>: one line per selected node,
+tab-separated <code>label</code>, <code>id</code>,
+<code>kind</code>.</li>
+<li><strong>JSON (.json)</strong>: an array of objects, each
+<code>{id, label, kind}</code>.</li>
+<li><strong>SKOS Turtle / SKOS RDF/XML</strong>: builds a brand-new SKOS
+concept scheme (a “concept scheme” is a container for a controlled
+vocabulary — SKOS is a standard vocabulary format for exactly this)
+named <code>urn:focus:selection</code>, and turns each selected node
+into a <code>skos:Concept</code> with <code>skos:inScheme</code> and
+<code>skos:prefLabel</code>. <strong>Be aware: this SKOS structure is
+synthetic</strong> — it does not exist in your source ontology. FOCUS is
+inventing a flat, SKOS-shaped wrapper around your selected concept
+labels for convenience as a thesaurus; none of the original relations,
+classes, or properties are preserved in this output. If you need the
+actual relations between your selected concepts, use complex mode
+instead.</li>
+</ul>
+<p><strong>Complex mode</strong> produces a real sub-ontology built from
+the actual triples of the loaded file (a “triple” is the basic RDF
+statement — subject, predicate, object — the atomic fact an ontology is
+made of):</p>
+<ul>
+<li>If the original file is still loaded in the current session, FOCUS
+reads directly from it: every triple whose subject is a selected node is
+included; literal values (plain text/number attributes) are always kept;
+if the object of a triple is another named node, it is included only if
+that node is also selected; blank nodes are dropped. This means the
+exported file contains genuine predicates and structure lifted straight
+from your source ontology — not anything FOCUS invented.</li>
+<li>If, for some reason, the original data is not available, FOCUS falls
+back to reconstructing triples from the simplified graph shown on
+screen: synthetic <code>type</code>, <code>label</code>, and
+<code>comment</code> (formatted as “key: value” per attribute)
+statements, and only edges where both endpoints are selected. This
+fallback output is not a faithful copy of the source — treat it as a
+best-effort approximation.</li>
+</ul>
+<p>Regardless of source, complex mode carries this footnote in the
+panel: “The”complex” export has no reasoner — it is an honest closure
+over the already-loaded triples; formal consistency of the result is not
+guaranteed.” In plain terms: FOCUS does not run any logical inference (a
+“reasoner” checks an ontology for logical consistency and derives
+implied facts) — it only exports triples that were literally present and
+connect selected nodes. The resulting file could in principle be
+logically incomplete or even inconsistent on its own, exactly as if you
+had manually cut a fragment out of the source with scissors.</p>
+<p>If you try to save with nothing selected, FOCUS shows “Select at
+least one concept first.” and does not produce a file. While building
+the export it shows “Building file…” in the status line, then “Saved:
+<filename>” on success, or “Save error: <message>” on failure. The
+download goes through your browser’s normal file-save mechanism, using
+the name you typed (sanitized to letters, digits, hyphens, underscores
+and spaces; empty becomes <code>focus_selection</code>) plus the
+extension for the chosen format.</p>
+<h2 id="session-sets">8. Session sets</h2>
+<p>Every time you successfully save a selection, FOCUS also records it
+in the <strong>“Sets from this session”</strong> panel, listing the
+name, mode, format and a “download” link to get the file again without
+re-exporting.</p>
+<p>Important limitation: these saved-set entries are stored <strong>only
+for the current browser tab session</strong>, and they store a
+<strong>reference to the node IDs that were selected</strong>, not the
+underlying node data itself. Two consequences:</p>
+<ul>
+<li><strong>Closing the tab loses the list.</strong> The storage FOCUS
+uses for this is tied to the browser tab; reopening FOCUS in a new tab
+starts with an empty “Sets from this session” panel, even if you saved
+sets minutes earlier.</li>
+<li><strong>Re-downloading a set requires the same file to be loaded
+again first.</strong> Because the entry only remembers which node IDs
+were selected, FOCUS needs the ontology’s nodes to be loaded in memory
+to resolve those IDs back into actual data. If you try to re-download a
+set before loading a file (or after reloading the page, which clears
+everything), you get the message: “Load the same file first — the set
+refers to its nodes.” Load the exact same ontology file you had open
+when you created the set, then use the download link again.</li>
+</ul>
+<p>If you want to keep a result permanently, download the actual export
+file (section 7) — the session-sets list is a convenience for
+re-exporting during the same working session, not a persistent save.</p>
+<h2 id="interface-language">9. Interface language</h2>
+<p>The language switch in the header offers <code>UK</code> and
+<code>EN</code>. Switching immediately re-renders every label, panel,
+menu, and graph tooltip in the chosen language — no page reload is
+needed.</p>
+<p>Your choice is remembered <strong>across sessions</strong>: it is
+stored persistently in the browser (unlike the session sets from section
+8, which disappear when the tab closes), so the next time you open FOCUS
+in the same browser it opens directly in the language you last
+selected.</p>
+<p>If you have never chosen a language before (first visit, or a browser
+profile where the stored preference is unavailable —
+e.g. private/incognito mode), FOCUS falls back to your browser’s own
+language setting: Ukrainian if your browser is set to Ukrainian, English
+if it is set to English, and Ukrainian as the ultimate default
+otherwise.</p>
+<h2 id="limitations-and-known-issues">10. Limitations and known
+issues</h2>
+<p><strong>The 300-node warning.</strong> If a loaded ontology has more
+than 300 nodes, FOCUS shows the warning: “The graph has N nodes (&gt;
+300) — a fully rendered structure will be unreadable. The graph has been
+drawn in full, but a smaller fragment of the knowledge structure works
+better.” This number is an empirically chosen readability threshold, not
+a technical limit — <strong>nothing is cut, hidden, or truncated because
+of it</strong>. Every node and edge in the file is still parsed and
+drawn; the warning exists purely because a force-directed layout of a
+very large graph tends to turn into an unreadable tangle of lines on
+screen. Internally, once a graph crosses this size, FOCUS also relaxes
+some layout physics settings to keep the simulation usable, but this is
+an automatic adjustment, not something you need to configure.</p>
+<p><strong>Known defect: browser crash on very large
+ontologies.</strong> On ontologies of roughly the size of 5377 nodes and
+18096 edges (verified case), the browser tab can crash while the physics
+simulation is laying the graph out, even though the file itself parses
+correctly and completely — the crash happens after loading succeeds,
+during rendering. If you are working with an ontology in that size range
+or larger, the practical workaround is to extract and load a smaller
+fragment of it rather than the whole file (for instance, export a
+relevant complex subgraph from a smaller working copy elsewhere, or
+split the source file before loading it into FOCUS).</p>
+<p><strong>The <code>Escape</code> key.</strong> The only keyboard
+shortcut in FOCUS: it closes an open context menu or submenu, and it
+also exits fullscreen mode if that is active. There are no other
+keyboard shortcuts.</p>
+<h2 id="a-full-worked-example">11. A full worked example</h2>
+<p>An ontologist has a large domain ontology (well above 300 nodes) and
+needs a focused fragment around one particular class, to check its
+subtypes, instances, and how it relates to a couple of neighbouring
+classes, then wants to hand that fragment off as a real
+sub-ontology.</p>
+<ol type="1">
+<li>Choose the ontology file (e.g. <code>domain.owl</code>) in the file
+field and click <strong>“Load”</strong>. The status line reads “Parsing
+file”domain.owl”…“, then”Loaded: 4210 nodes, 9830 edges.” Since this is
+above 300 nodes, the yellow warning about readability also appears —
+this is expected and does not indicate a problem; the graph is fully
+loaded.</li>
+<li>Because the graph is dense, switch <strong>“Node labels”</strong> to
+“On click” so the canvas is not cluttered with overlapping text, relying
+on hover tooltips to check names as needed.</li>
+<li>Use the mouse to pan/zoom to the area of the graph where the class
+of interest sits, or search visually by shape and color (a blue square)
+for the target class, and left-click it to make it the current concept.
+The “Current concept” panel now shows its “Attributes” and relation
+counts.</li>
+<li>Right-click the same node and choose <strong>“1. Subclasses of the
+current concept”</strong>. All of its direct subclasses become selected
+(red outline); the “Selected (N)” panel updates accordingly.</li>
+<li>Right-click the same node again and choose <strong>“2. Instances of
+the current concept”</strong>. This adds every instance of the class to
+the selection on top of the subclasses already there.</li>
+<li>Right-click the same node once more and choose <strong>“4. Related
+by any relation (current)”</strong> to also pull in any directly
+connected neighbours that are not subclasses or instances — for example,
+classes linked by <code>partOf</code> or a custom domain relation.</li>
+<li>Click <strong>“Show only selected”</strong> to hide the rest of the
+huge graph and check visually that the resulting subset looks coherent
+and is the right size.</li>
+<li>Right-click any selected node (or empty space) and choose
+<strong>“7. Show all relations among selected”</strong> to open the
+“Relations among selected” panel and confirm exactly which relations
+connect the members of the subset — this is a good moment to catch an
+accidental inclusion before saving.</li>
+<li>Open <strong>“Save selection”</strong>, select the <strong>“Complex
+— knowledge subgraph (owl/rdf)”</strong> mode, choose <strong>“Turtle
+(.ttl)”</strong> from the format dropdown, type a name such as
+“weapon-system-fragment” into “Set name”, and click
+<strong>“Save”</strong>. The status line shows “Building file…” and then
+“Saved: weapon-system-fragment.ttl” — a <code>.ttl</code> file downloads
+containing the real triples for the selected nodes, taken from the
+original ontology.</li>
+<li>The set also now appears in <strong>“Sets from this
+session”</strong>, so it can be re-downloaded later in the same tab
+without repeating the export, as long as <code>domain.owl</code> stays
+loaded or is reloaded first.</li>
+</ol>
+<h2 id="faq">12. FAQ</h2>
+<p><strong>Is any of my data sent anywhere?</strong> No. FOCUS has no
+backend and no network calls related to your ontology data. Parsing,
+layout, selection and export all happen locally in your browser tab. You
+can check this yourself with your browser’s network tools, or by
+disconnecting from the network after the page has loaded and confirming
+everything still works.</p>
+<p><strong>Why are the node labels not visible on the graph?</strong>
+Check the “Node labels” toggle — if it is set to “On click”, labels are
+not drawn permanently on the canvas; hover your mouse over a node to see
+its label and kind as a tooltip instead, or switch the toggle to
+“Always” to have every label drawn on screen (best for smaller, less
+crowded graphs).</p>
+<p><strong>Why won’t my saved set load / re-download?</strong> Session
+sets (“Sets from this session”) only store references to node IDs, not
+the actual ontology data. If you see “Load the same file first — the set
+refers to its nodes.”, load the exact same file you had open when you
+created that set — once its nodes are back in memory, the download link
+works again. Also remember these entries disappear entirely if you close
+the browser tab; only the actually downloaded export files persist on
+disk.</p>
+<p><strong>What is the practical difference between Turtle and RDF/XML
+for me?</strong> Both formats in complex mode contain exactly the same
+triples — the choice is purely about the file syntax, not the content.
+Turtle (<code>.ttl</code>) is more compact and considerably easier to
+read if you ever open the file in a text editor. RDF/XML
+(<code>.rdf</code>) is a verbose XML-based syntax that some older tools
+expect specifically. If you are not constrained by a downstream tool’s
+requirements, Turtle is the more convenient choice to read and edit by
+hand.</p>
+<p><strong>My ontology is huge — what should I do?</strong> If it is
+above roughly the 5000-node / 18000-edge range, be aware of the known
+browser-crash issue in section 10 and consider loading a smaller
+fragment instead of the whole file. If it is above 300 nodes but well
+under that range, FOCUS will show the readability warning but should
+render and work fine — just expect the initial layout to look dense
+until you narrow it down with selection operations and “Show only
+selected”.</p>
+<p><strong>Can I work offline?</strong> Yes, once the FOCUS page itself
+has loaded in your browser once. Since there is no backend and no data
+is ever transmitted, loading files, selecting nodes, and exporting
+results all work without a network connection.</p>
+<p><strong>Why did I get a “lenient mode” warning when loading my
+file?</strong> Your file failed strict parsing and FOCUS retried with a
+more tolerant parser that recovered partial results. This usually means
+the file has minor syntax issues (e.g., malformed identifiers). Treat
+node/edge counts with caution in this case — the exact amount of data
+silently skipped is not reported by the parser. Fixing the source file
+and reloading is the only way to be certain nothing was lost.</p>
+<p><strong>Can two people collaborate on the same selection?</strong>
+Not directly — there is no sharing or multi-user feature. Selections and
+session sets live only in your own browser tab. If you need to share a
+result, export it (section 7) and send the resulting file to your
+collaborator, who can load the same source ontology and continue from
+there.</p>
+</body>
+</html>
