@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use FOCUS in academic work, please cite it as below."
+title: "FOCUS — interactive extraction of ontology subsets in the browser"
+abstract: >-
+  A browser-based tool for interactively selecting a task-relevant subset of an
+  arbitrary OWL/RDF ontology and exporting it either as a list of concepts
+  (a task thesaurus) or as a subgraph of the source knowledge structure.
+  Runs entirely client-side: no backend, no build step, no data leaves the
+  browser.
+type: software
+authors:
+  - family-names: "Boiko"
+    given-names: "Oleksii"
+    affiliation: "Institute of Software Systems, National Academy of Sciences of Ukraine"
+repository-code: "https://github.com/"
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-08-23"
+keywords:
+  - ontology
+  - OWL
+  - RDF
+  - knowledge graph
+  - subset extraction
+  - thesaurus
+  - browser
