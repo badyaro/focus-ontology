@@ -215,6 +215,22 @@ function labelFor(store, uri) {
 }
 
 /**
+ * Чи можна побудувати з рядка `oxigraph.namedNode` без винятку.
+ *
+ * Після lenient-парсингу в Store лишаються побиті IRI («дикі» онтології їх
+ * регулярно містять); будь-який `match()` по такому IRI кидає URIError і
+ * валить увесь розбір, тому такі ресурси не стають вузлами графа.
+ */
+function isQueryableIri(uri) {
+  try {
+    oxigraph.namedNode(uri);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Будує генеричний граф {nodes, edges} з уже завантаженого Store.
  *
  * 1:1 логіка `rdf_loader.parse_rdf`: blank nodes і стандартний
@@ -248,7 +264,7 @@ export function buildGraphView(store) {
     }
   }
 
-  const sortedUris = Array.from(candidateUris).sort();
+  const sortedUris = Array.from(candidateUris).filter(isQueryableIri).sort();
   const nodes = [];
   for (const uri of sortedUris) {
     const attrs = {};

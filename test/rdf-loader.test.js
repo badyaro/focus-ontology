@@ -46,6 +46,24 @@ test("broken-iri.owl (побитий IRI) — lenient не валить парс
   assert.match(error, /Invalid IRI code point/, "збережено повідомлення строгого парсингу");
 });
 
+test("broken-iri.owl — побитий IRI не стає вузлом і не валить buildGraphView", async () => {
+  await ensureWasm();
+  const data = await readFile(FIXTURES + "broken-iri.owl", "utf-8");
+  const store = new oxigraph.Store();
+  loadIntoStore(store, data, "rdf");
+
+  const { nodes, edges } = buildGraphView(store);
+  assert.equal(nodes.length, 4, "три класи + один екземпляр, побитий IRI відкинуто");
+  assert.ok(
+    nodes.every((n) => !n.id.includes(" ")),
+    "жоден вузол не містить некоректного IRI"
+  );
+  const nodeIds = new Set(nodes.map((n) => n.id));
+  for (const e of edges) {
+    assert.ok(nodeIds.has(e.s) && nodeIds.has(e.o), "ребро до відкинутого IRI не має лишатись");
+  }
+});
+
 test("sample-ontology.owl (166 триплетів) — строгий парсинг без lenient", async () => {
   await ensureWasm();
   const data = await readFile(FIXTURES + "sample-ontology.owl", "utf-8");
