@@ -46,7 +46,7 @@ OWL/RDF-онтології — повністю в браузері.** Без б
 віддати сервером:
 
 ```bash
-git clone <адреса-репозиторію> focus && cd focus
+git clone https://github.com/badyaro/focus-ontology.git focus && cd focus
 python3 -m http.server 8000     # або: npx serve .
 ```
 

@@ -23,7 +23,7 @@ ontologies that it fails to load.
 ## Development
 
 ```bash
-git clone <repository-url> focus && cd focus
+git clone https://github.com/badyaro/focus-ontology.git focus && cd focus
 npm test                        # node:test, Node 18+
 python3 -m http.server 8000     # then open http://localhost:8000/
 ```

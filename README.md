@@ -47,7 +47,7 @@ FOCUS is a static site, but it uses native ES modules and WebAssembly, both of
 which browsers refuse to load over `file://`. Serve the directory instead:
 
 ```bash
-git clone <repository-url> focus && cd focus
+git clone https://github.com/badyaro/focus-ontology.git focus && cd focus
 python3 -m http.server 8000     # or: npx serve .
 ```
 
