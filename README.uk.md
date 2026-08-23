@@ -62,6 +62,7 @@ GitHub Pages — саме це робить workflow `.github/workflows/pages.ym
   ([HTML](docs/user-guide.uk.html)),
   [англійською](docs/user-guide.en.md) ([HTML](docs/user-guide.en.html)).
 - Як долучитись — [CONTRIBUTING.md](CONTRIBUTING.md) (англійською).
+- Історія версій — [CHANGELOG.md](CHANGELOG.md) (англійською).
 
 ## Технічна архітектура
 

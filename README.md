@@ -63,6 +63,7 @@ that, running the test suite first.
   ([HTML](docs/user-guide.en.html)),
   [Ukrainian](docs/user-guide.uk.md) ([HTML](docs/user-guide.uk.html)).
 - Contributing — [CONTRIBUTING.md](CONTRIBUTING.md).
+- Release history — [CHANGELOG.md](CHANGELOG.md).
 
 ## Technical architecture
 
