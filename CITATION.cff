@@ -13,6 +13,7 @@ authors:
     given-names: "Oleksii"
     affiliation: "Institute of Software Systems, National Academy of Sciences of Ukraine"
 repository-code: "https://github.com/badyaro/focus-ontology"
+url: "https://badyaro.github.io/focus-ontology/"
 license: Apache-2.0
 version: "1.0.0"
 date-released: "2026-08-23"

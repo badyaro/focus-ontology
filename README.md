@@ -4,6 +4,8 @@
 entirely in the browser.** No backend, no build step, no hosting to
 administer.
 
+**Try it: https://badyaro.github.io/focus-ontology/** — the published page is this repository, served as-is.
+
 *Українська версія: [README.uk.md](README.uk.md).*
 
 Developed at the [Institute of Software Systems of the National Academy of
