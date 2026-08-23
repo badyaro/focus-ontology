@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
 /**
- * setup.js — поліфіл Web Crypto для node:test.
+ * setup.js — Web Crypto polyfill for node:test.
  *
- * oxigraph (WASM) звертається до `crypto.getRandomValues` навіть коли
- * функціонал самого тесту його не використовує; у Node ця глобальна змінна
- * відсутня за умовчанням — `Web Crypto API is unavailable`. У браузері
- * Web Crypto є завжди, цей файл там не потрібен.
+ * oxigraph (WASM) calls `crypto.getRandomValues` even when the test itself
+ * does not use it, and in Node that global is absent by default —
+ * `Web Crypto API is unavailable`. Browsers always provide Web Crypto, so
+ * this file is not needed there.
  */
 import { webcrypto } from "node:crypto";
 

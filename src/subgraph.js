@@ -2,28 +2,28 @@
 // SPDX-License-Identifier: Apache-2.0
 
 /**
- * subgraph.js — експорт виділення.
+ * subgraph.js — export of the current selection.
  *
- * Два режими:
- *   simple   — список виділених концептів («тезаурус задачі»): txt / json /
- *              SKOS (turtle або rdf-xml) — нова структура, якої в джерелі не було.
- *   subgraph — підграф вихідної структури знань.
+ * Two modes:
+ *   simple   — a list of the selected concepts (a "task thesaurus"): txt /
+ *              json / SKOS (turtle or rdf-xml). This is a new structure that
+ *              did not exist in the source.
+ *   subgraph — a fragment of the source knowledge structure itself.
  *
- * `exportSubgraph` за наявності
- * оригінального `oxigraph.Store` бере РЕАЛЬНІ триплети виділених вузлів
- * (власні rdf:type, мітки, літерали-атрибути з їхніми справжніми
- * предикатами + ребра, де обидва кінці виділені) — експортований підграф
- * після цього формально Є фрагментом вихідної онтології, без синтезованих
- * рядків штибу `rdfs:comment "ключ: значення"`.
+ * When the original `oxigraph.Store` is available, `exportSubgraph` takes the
+ * REAL triples of the selected nodes (their own rdf:type, labels and literal
+ * attributes with their actual predicates, plus the edges whose both ends are
+ * selected). The exported subgraph is then formally a fragment of the source
+ * ontology, with no synthesised `rdfs:comment "key: value"` lines.
  *
- * Якщо Store недоступний (наприклад, відновлення збереженого набору сесії
- * без повторного парсингу файлу) — fallback: підграф
- * пересобирається із уже спрощених {nodes, edges} із синтетичним
- * rdf:type (за kind) і rdfs:label.
+ * If the Store is not available (for example when a saved session set is
+ * restored without re-parsing the file), the export falls back to rebuilding
+ * the subgraph from the simplified {nodes, edges} view, with a synthetic
+ * rdf:type (derived from kind) and rdfs:label.
  *
- * Хардкод `lang="uk"` з `subgraph.py:105,155` НЕ переноситься: мітки беруть
- * мову з `node.labelLang`, який `rdf-loader.js` заповнює з оригінального
- * label-літерала джерела; дефолт — без мовного тегу.
+ * Label languages are never hard-coded: they come from `node.labelLang`,
+ * which `rdf-loader.js` fills in from the source label literal. The default
+ * is a literal with no language tag.
  */
 
 import * as oxigraph from "../vendor/oxigraph/web.js";
@@ -38,49 +38,49 @@ const SELECTION_SCHEME = "urn:focus:selection";
 
 export const SIMPLE_FORMATS = ["txt", "json", "skos-turtle", "skos-rdfxml"];
 
-/** fmt → (oxigraph dump-формат, розширення файлу). */
+/** fmt -> (oxigraph dump format, file extension). */
 export const SUBGRAPH_FORMATS = {
   turtle: { dumpFormat: "ttl", ext: ".ttl" },
   rdfxml: { dumpFormat: "rdf", ext: ".rdf" },
 };
 
 /**
- * Серіалізує граф Store у трипл-формат (turtle/rdf-xml/...).
+ * Serialises a Store into a triple format (turtle/rdf-xml/...).
  *
- * Наші quad-и додаються без явного `graph` (стандартний DefaultGraph), тому
- * `dump()` без `from_graph_name` вимагає dataset-формат (trig/n-quads) —
- * явно обмежуємо серіалізацію дефолтним графом.
+ * Our quads are added without an explicit `graph` (the default graph), and
+ * `dump()` without `from_graph_name` would demand a dataset format
+ * (trig/n-quads) — so the serialisation is pinned to the default graph.
  */
 function dumpDefaultGraph(store, dumpFormat) {
   return store.dump({ format: dumpFormat, from_graph_name: oxigraph.defaultGraph() });
 }
 
-/** Підмножина `nodes`, чий id належить `selectedIds` (порядок збережено). */
+/** The subset of `nodes` whose id is in `selectedIds`, in the original order. */
 export function selectNodes(nodes, selectedIds) {
   return nodes.filter((n) => selectedIds.has(n.id));
 }
 
 /**
- * Ребра, де і 's', і 'o' належать виділенню.
- * Це і є "чесне замикання по триплетах" — жодне ребро результату не веде
- * за межі `selectedIds`.
+ * Edges whose both 's' and 'o' are part of the selection.
+ * This is the "honest closure" over triples: no edge in the result points
+ * outside `selectedIds`.
  */
 export function filterSubgraph(edges, selectedIds) {
   return edges.filter((e) => selectedIds.has(e.s) && selectedIds.has(e.o));
 }
 
 /**
- * Простий вихід: список виділених концептів («тезаурус задачі»).
+ * Simple export: the list of selected concepts (a "task thesaurus").
  *
- * @param {Array<object>} nodes повний список вузлів (як з rdf-loader.parseRdf).
- * @param {Set<string>} selectedIds id виділених вузлів.
+ * @param {Array<object>} nodes the full node list, as returned by rdf-loader.parseRdf.
+ * @param {Set<string>} selectedIds ids of the selected nodes.
  * @param {string} fmt 'txt' | 'json' | 'skos-turtle' | 'skos-rdfxml'.
- * @returns {string} серіалізований рядок.
+ * @returns {string} the serialised result.
  */
 export function exportSelectionSimple(nodes, selectedIds, fmt) {
   if (!SIMPLE_FORMATS.includes(fmt)) {
     throw new Error(
-      `Непідтримуваний формат простого експорту: ${fmt}. Підтримуються: ${SIMPLE_FORMATS.join(", ")}`
+      `Unsupported simple export format: ${fmt}. Supported: ${SIMPLE_FORMATS.join(", ")}`
     );
   }
   const selected = selectNodes(nodes, selectedIds);
@@ -113,7 +113,7 @@ export function exportSelectionSimple(nodes, selectedIds, fmt) {
   return dumpDefaultGraph(store, dumpFormat);
 }
 
-/** "Чесний" підграф з оригінального Store — реальні триплети виділених вузлів. */
+/** The "honest" subgraph from the original Store: real triples of the selected nodes. */
 function exportSubgraphFromStore(store, selectedIds, dumpFormat) {
   const outStore = new oxigraph.Store();
   for (const q of store.match(null, null, null, null)) {
@@ -123,13 +123,13 @@ function exportSubgraphFromStore(store, selectedIds, dumpFormat) {
     } else if (q.object.termType === "NamedNode" && selectedIds.has(q.object.value)) {
       outStore.add(q);
     }
-    // BlankNode-об'єкти пропускаються — узгоджено з конвенцією rdf-loader.js
-    // (blank nodes не моделюються як вузли графа).
+    // Blank-node objects are skipped, in line with the rdf-loader.js
+    // convention that blank nodes are not modelled as graph nodes.
   }
   return dumpDefaultGraph(outStore, dumpFormat);
 }
 
-/** Fallback: підграф із уже спрощених {nodes, edges}, синтетичні rdf:type/rdfs:label. */
+/** Fallback: subgraph rebuilt from the simplified {nodes, edges}, with synthetic rdf:type/rdfs:label. */
 function exportSubgraphFromNodesEdges(nodes, edges, selectedIds, dumpFormat) {
   const store = new oxigraph.Store();
   const selected = selectNodes(nodes, selectedIds);
@@ -156,23 +156,23 @@ function exportSubgraphFromNodesEdges(nodes, edges, selectedIds, dumpFormat) {
 }
 
 /**
- * Складний вихід: підграф вихідної структури знань (owl/rdf).
+ * Complex export: a subgraph of the source knowledge structure (owl/rdf).
  *
- * За наявності `store` (оригінальний `oxigraph.Store` з rdf-loader.parseRdf)
- * — вибірка реальних триплетів. Без нього — fallback на реконструкцію зі
- * спрощених {nodes, edges}.
+ * With `store` (the original `oxigraph.Store` from rdf-loader.parseRdf) the
+ * real triples are selected. Without it, the export falls back to rebuilding
+ * the subgraph from the simplified {nodes, edges}.
  *
- * @param {Array<object>} nodes повний список вузлів.
- * @param {Array<object>} edges повний список ребер.
- * @param {Set<string>} selectedIds id виділених вузлів.
+ * @param {Array<object>} nodes the full node list.
+ * @param {Array<object>} edges the full edge list.
+ * @param {Set<string>} selectedIds ids of the selected nodes.
  * @param {string} fmt 'turtle' | 'rdfxml'.
- * @param {object|null} store оригінальний oxigraph.Store або null/undefined.
- * @returns {string} серіалізований рядок.
+ * @param {object|null} store the original oxigraph.Store, or null/undefined.
+ * @returns {string} the serialised result.
  */
 export function exportSubgraph(nodes, edges, selectedIds, fmt, store) {
   if (!(fmt in SUBGRAPH_FORMATS)) {
     const supported = Object.keys(SUBGRAPH_FORMATS).sort().join(", ");
-    throw new Error(`Непідтримуваний формат підграфа: ${fmt}. Підтримуються: ${supported}`);
+    throw new Error(`Unsupported subgraph format: ${fmt}. Supported: ${supported}`);
   }
   const { dumpFormat } = SUBGRAPH_FORMATS[fmt];
 

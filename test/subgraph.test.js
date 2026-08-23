@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 /**
- * subgraph.test.js — round-trip експорту, чесне замикання, і те, що
- * "складний" експорт з оригінального Store дає реальні предикати,
- * а не синтезовані рядки.
+ * subgraph.test.js — export round-trip, honest closure, and the fact that the
+ * "complex" export built from the original Store carries real predicates
+ * rather than synthesised lines.
  */
 import "./setup.js";
 import { test } from "node:test";
@@ -38,7 +38,7 @@ async function loadFixtureStore(name, format) {
   return store;
 }
 
-test("round-trip повного графа: 166 → dump → reparse → 166", async () => {
+test("round-trip of the whole graph: 166 -> dump -> reparse -> 166", async () => {
   await ensureWasm();
   const store = await loadFixtureStore("sample-ontology.owl", "rdf");
   assert.equal(store.size, 166);
@@ -47,10 +47,10 @@ test("round-trip повного графа: 166 → dump → reparse → 166", a
   const store2 = new oxigraph.Store();
   store2.load(dumped, { format: "ttl" });
 
-  assert.equal(store2.size, 166, "round-trip експорту без бекенду не має губити триплети");
+  assert.equal(store2.size, 166, "a backend-free export round-trip must not lose triples");
 });
 
-test("filterSubgraph: чесне замикання — жодне ребро не веде за межі виділення", async () => {
+test("filterSubgraph: honest closure — no edge leads outside the selection", async () => {
   await ensureWasm();
   const store = await loadFixtureStore("sample-ontology.ttl", "ttl");
   const { nodes, edges } = buildGraphView(store);
@@ -65,7 +65,7 @@ test("filterSubgraph: чесне замикання — жодне ребро н
   }
 });
 
-test("selectNodes: зберігає порядок і фільтрує лише за selectedIds", () => {
+test("selectNodes: keeps the original order and filters only by selectedIds", () => {
   const nodes = [
     { id: "a", label: "A" },
     { id: "b", label: "B" },
@@ -75,7 +75,7 @@ test("selectNodes: зберігає порядок і фільтрує лише 
   assert.deepEqual(selected.map((n) => n.id), ["a", "c"]);
 });
 
-test("exportSelectionSimple: txt/json — базова структура", async () => {
+test("exportSelectionSimple: txt/json — basic structure", async () => {
   await ensureWasm();
   const store = await loadFixtureStore("sample-ontology.ttl", "ttl");
   const { nodes } = buildGraphView(store);
@@ -86,7 +86,7 @@ test("exportSelectionSimple: txt/json — базова структура", asyn
   assert.equal(lines.length, 3);
   for (const line of lines) {
     const parts = line.split("\t");
-    assert.equal(parts.length, 3, "рядок = label\\tid\\tkind");
+    assert.equal(parts.length, 3, "a line is label\\tid\\tkind");
   }
 
   const json = JSON.parse(exportSelectionSimple(nodes, selectedIds, "json"));
@@ -94,7 +94,7 @@ test("exportSelectionSimple: txt/json — базова структура", asyn
   assert.ok(json.every((n) => "id" in n && "label" in n && "kind" in n));
 });
 
-test("exportSelectionSimple: skos-turtle парситься назад як валідний RDF", async () => {
+test("exportSelectionSimple: skos-turtle parses back as valid RDF", async () => {
   await ensureWasm();
   const store = await loadFixtureStore("sample-ontology.ttl", "ttl");
   const { nodes } = buildGraphView(store);
@@ -104,28 +104,28 @@ test("exportSelectionSimple: skos-turtle парситься назад як ва
   const reparsed = new oxigraph.Store();
   reparsed.load(ttl, { format: "ttl" });
 
-  // scheme-триплет + (Concept type + inScheme + prefLabel) на кожен вузол
+  // one scheme triple + (Concept type + inScheme + prefLabel) per node
   assert.equal(reparsed.size, 1 + selectedIds.size * 3);
 });
 
-test("exportSubgraph з оригінальним Store: реальні предикати, не синтетичний rdfs:comment", async () => {
+test("exportSubgraph with the original Store: real predicates, no synthetic rdfs:comment", async () => {
   await ensureWasm();
   const store = await loadFixtureStore("sample-ontology.ttl", "ttl");
   const { nodes, edges } = buildGraphView(store);
 
-  // "subset-extraction" — вузол з відомим skos:definition у фікстурі.
+  // "subset-extraction" is the fixture node with a known skos:definition.
   const target = nodes.find((n) => n.id.endsWith("subset-extraction"));
-  assert.ok(target, "тестовий вузол має бути в графі фікстури");
+  assert.ok(target, "the test node must be present in the fixture graph");
   const selectedIds = new Set([target.id]);
 
   const ttl = exportSubgraph(nodes, edges, selectedIds, "turtle", store);
 
-  assert.doesNotMatch(ttl, /rdfs:comment|<http:\/\/www\.w3\.org\/2000\/01\/rdf-schema#comment>/, "не має синтетичного rdfs:comment 'ключ: значення'");
-  // реальний предикат skos:definition присутній у джерелі для цього вузла
+  assert.doesNotMatch(ttl, /rdfs:comment|<http:\/\/www\.w3\.org\/2000\/01\/rdf-schema#comment>/, "there must be no synthetic rdfs:comment 'key: value'");
+  // the real skos:definition predicate is present in the source for this node
   assert.match(ttl, /definition/);
 });
 
-test("exportSubgraph fallback (без Store): синтетичний rdf:type/rdfs:label", () => {
+test("exportSubgraph fallback (no Store): synthetic rdf:type/rdfs:label", () => {
   const nodes = [
     { id: "urn:a", label: "A", labelLang: "", kind: "class", attrs: { note: ["hello"] } },
     { id: "urn:b", label: "B", labelLang: "", kind: "instance", attrs: {} },
@@ -136,14 +136,14 @@ test("exportSubgraph fallback (без Store): синтетичний rdf:type/rd
   const ttl = exportSubgraph(nodes, edges, selectedIds, "turtle", null);
 
   assert.match(ttl, /owl#Class|owl:Class/);
-  assert.match(ttl, /rdf-schema#comment|rdfs:comment/, "fallback навмисно синтезує атрибути як rdfs:comment");
+  assert.match(ttl, /rdf-schema#comment|rdfs:comment/, "the fallback deliberately synthesises attributes as rdfs:comment");
   assert.match(ttl, /hello/);
 });
 
-test("exportSubgraph: непідтримуваний формат кидає помилку", () => {
-  assert.throws(() => exportSubgraph([], [], new Set(), "bogus", null), /Непідтримуваний формат/);
+test("exportSubgraph: an unsupported format throws", () => {
+  assert.throws(() => exportSubgraph([], [], new Set(), "bogus", null), /Unsupported subgraph format/);
 });
 
-test("exportSelectionSimple: непідтримуваний формат кидає помилку", () => {
-  assert.throws(() => exportSelectionSimple([], new Set(), "bogus"), /Непідтримуваний формат/);
+test("exportSelectionSimple: an unsupported format throws", () => {
+  assert.throws(() => exportSelectionSimple([], new Set(), "bogus"), /Unsupported simple export format/);
 });

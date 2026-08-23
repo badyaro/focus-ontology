@@ -2,9 +2,6 @@ name: Deploy static site to GitHub Pages
 
 # Publishes the repository as-is to GitHub Pages: no bundler, no backend —
 # the static files (index.html, src/, vendor/) are served directly.
-#
-# Публікує репозиторій «як є» на GitHub Pages: без бандлера, без бекенду —
-# статика вже готова до віддачі.
 
 on:
   push:

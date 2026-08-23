@@ -2,29 +2,29 @@
 // SPDX-License-Identifier: Apache-2.0
 
 /**
- * rdf-loader.js — парсинг довільного OWL/RDF/TTL/JSON-LD у браузері.
+ * rdf-loader.js — parsing of arbitrary OWL/RDF/TTL/JSON-LD in the browser.
  *
- * Парсинг виконує `oxigraph` (WASM) у браузері: класифікація
- * class/instance/property і результат `{nodes, edges}` для vis-network.
+ * Parsing is done by `oxigraph` (WASM): class/instance/property
+ * classification and a `{nodes, edges}` view for vis-network.
  *
- * Повний `oxigraph.Store` (усі триплети вихідного файлу, з оригінальними
- * предикатами) лишається в пам'яті сторінки — це дає змогу `subgraph.js`
- * будувати "складний" експорт з оригінального графа, а не з уже спрощеної
- * структури.
+ * The full `oxigraph.Store` (every triple of the source file, with its
+ * original predicates) stays in the page's memory — that is what lets
+ * `subgraph.js` build the "complex" export from the original graph instead
+ * of from the already simplified view.
  *
- * `lenient: true` при парсингу обов'язкове — «дикі» онтології регулярно
- * містять поодинокі побиті IRI (один некоректний IRI на десятки тисяч
- * триплетів — типова ситуація), і без lenient парсинг
- * падає на всьому файлі. lenient ковтає такі помилки МОВЧКИ — бібліотека не
- * повідомляє, скільки саме триплетів пропущено. Тому тут — стратегія
- * "спершу строго, якщо впало — вдруге з lenient": це не дає точної кількості
- * пропущеного, але чесно повідомляє факт деградації і причину (перший
- * приклад помилки), а не приховує її.
+ * `lenient: true` is mandatory: ontologies in the wild regularly contain a
+ * few malformed IRIs (one bad IRI per tens of thousands of triples is a
+ * typical case), and without lenient mode the parser rejects the whole file
+ * over it. Lenient mode swallows such errors SILENTLY — the library does not
+ * report how many triples were skipped. Hence the strategy here: strict
+ * first, retry with lenient if that fails. It does not give an exact count
+ * of what was dropped, but it does report the fact of the degradation and
+ * its cause (the first error message) instead of hiding it.
  */
 
 import * as oxigraph from "../vendor/oxigraph/web.js";
 
-/** Емпіричний поріг читабельності force-layout (див. rdf_loader.py). */
+/** Empirical readability threshold for the force-directed layout. */
 export const MAX_RENDER_NODES = 300;
 
 const NS = {
@@ -62,7 +62,7 @@ const PROPERTY_TYPES = new Set([
 const VOCAB_NAMESPACES = [NS.OWL, NS.RDF, NS.RDFS, NS.XSD];
 const LABEL_PREDICATES = [RDFS_LABEL, SKOS_PREFLABEL];
 
-/** kind → канонічний rdf:type, для складного експорту (subgraph.js). */
+/** kind -> canonical rdf:type, used by the complex export in subgraph.js. */
 export const KIND_TYPE_MAP = {
   class: OWL_CLASS,
   instance: OWL_NAMED_INDIVIDUAL,
@@ -83,13 +83,13 @@ const EXT_FORMAT_MAP = {
 
 let wasmReady = null;
 
-/** Ініціалізує WASM-модуль oxigraph один раз (повторні виклики — no-op). */
+/** Initialises the oxigraph WASM module once; later calls are a no-op. */
 export function initOxigraph() {
   if (!wasmReady) {
     const wasmUrl = new URL("../vendor/oxigraph/web_bg.wasm", import.meta.url);
-    // Node (тести на node:test) не підтримує fetch() для file://, на який
-    // за умовчанням спирається oxigraph.default(URL). У браузері ця гілка
-    // ніколи не виконується (process не існує) — на бандл не впливає.
+    // Node (where the node:test suite runs) does not support fetch() for
+    // file:// URLs, which is what oxigraph.default(URL) relies on. In the
+    // browser this branch never runs, since `process` does not exist.
     if (typeof process !== "undefined" && process.versions?.node) {
       wasmReady = import("node:fs/promises")
         .then((fs) => fs.readFile(wasmUrl))
@@ -102,10 +102,11 @@ export function initOxigraph() {
 }
 
 /**
- * Визначає формат парсингу oxigraph.
+ * Picks the oxigraph parsing format.
  *
- * Пріоритет: явно заданий `declared` → розширення `filename` → дефолт "rdf"
- * (RDF/XML — найпоширеніший формат для .owl-файлів "у дикій природі").
+ * Priority: an explicit `declared` format -> the `filename` extension ->
+ * "rdf" as the default (RDF/XML is the most common format for .owl files
+ * found in the wild).
  */
 export function guessFormat(filename, declared) {
   if (declared) return declared;
@@ -123,7 +124,7 @@ function isVocab(uri) {
   return VOCAB_NAMESPACES.some((ns) => uri.startsWith(ns));
 }
 
-/** Локальне ім'я URI: частина після '#' або останнього '/'. */
+/** Local name of a URI: whatever follows '#' or the last '/'. */
 export function localName(uri) {
   const hashIdx = uri.lastIndexOf("#");
   if (hashIdx !== -1) return uri.slice(hashIdx + 1);
@@ -132,11 +133,11 @@ export function localName(uri) {
 }
 
 /**
- * Завантажує RDF-текст у Store: спершу строго, якщо впало — вдруге з
- * lenient. Повертає, чи довелось деградувати, і повідомлення першої
- * строгої помилки (для попередження в UI).
+ * Loads RDF text into a Store: strictly first, then again in lenient mode
+ * if that failed. Returns whether the fallback was needed and the message of
+ * the first strict error (shown as a warning in the UI).
  *
- * @throws {Error} якщо вхід не парситься навіть з lenient (справді невалідний RDF).
+ * @throws {Error} if the input does not parse even in lenient mode (genuinely invalid RDF).
  */
 export function loadIntoStore(store, data, format) {
   try {
@@ -146,13 +147,13 @@ export function loadIntoStore(store, data, format) {
     try {
       store.load(data, { format, lenient: true });
     } catch (lenientErr) {
-      throw new Error(`Не вдалося розпарсити RDF (${format}): ${lenientErr.message}`);
+      throw new Error(`Failed to parse RDF (${format}): ${lenientErr.message}`);
     }
     return { lenient: true, error: strictErr.message };
   }
 }
 
-/** Обчислює kind ('class'|'instance'|'property') для типізованих ресурсів Store. */
+/** Derives the kind ('class'|'instance'|'property') of every typed resource in the Store. */
 function classifyKinds(store) {
   const kindOf = new Map();
   const implicitClass = new Set();
@@ -196,11 +197,12 @@ function classifyKinds(store) {
 }
 
 /**
- * Мітка ресурсу: rdfs:label / skos:prefLabel, фолбек — локальне ім'я URI.
+ * Label of a resource: rdfs:label / skos:prefLabel, falling back to the
+ * local name of the URI.
  *
- * Повертає й мову оригінального літерала (`lang`, "" якщо тега немає) —
- * потрібна `subgraph.js` для експорту без хардкоду мови (див. `subgraph.py`
- * мову літерала, а не хардкод "uk").
+ * Also returns the language of the original literal (`lang`, "" when there is
+ * no tag) — `subgraph.js` needs it to export labels in the language they were
+ * written in instead of hard-coding one.
  */
 function labelFor(store, uri) {
   for (const pred of LABEL_PREDICATES) {
@@ -215,11 +217,11 @@ function labelFor(store, uri) {
 }
 
 /**
- * Чи можна побудувати з рядка `oxigraph.namedNode` без винятку.
+ * Whether `oxigraph.namedNode` accepts the string without throwing.
  *
- * Після lenient-парсингу в Store лишаються побиті IRI («дикі» онтології їх
- * регулярно містять); будь-який `match()` по такому IRI кидає URIError і
- * валить увесь розбір, тому такі ресурси не стають вузлами графа.
+ * Lenient parsing leaves malformed IRIs in the Store (ontologies in the wild
+ * regularly carry a few), and any `match()` on such an IRI throws URIError
+ * and takes the whole load down — so those resources never become nodes.
  */
 function isQueryableIri(uri) {
   try {
@@ -231,11 +233,10 @@ function isQueryableIri(uri) {
 }
 
 /**
- * Будує генеричний граф {nodes, edges} з уже завантаженого Store.
+ * Builds the generic {nodes, edges} view from an already loaded Store.
  *
- * 1:1 логіка `rdf_loader.parse_rdf`: blank nodes і стандартний
- * OWL/RDF/RDFS/XSD-словник не стають вузлами, заголовок owl:Ontology
- * виключається як метадані файлу.
+ * Blank nodes and the standard OWL/RDF/RDFS/XSD vocabulary do not become
+ * nodes, and the owl:Ontology header is left out as file metadata.
  */
 export function buildGraphView(store) {
   const kindOf = classifyKinds(store);
@@ -304,9 +305,9 @@ export function buildGraphView(store) {
 }
 
 /**
- * Повний цикл: ініціалізація WASM → новий Store → завантаження тексту →
- * побудова {nodes, edges}. Store лишається в результаті — потрібен
- * subgraph.js для "чесного" складного експорту з оригінальних триплетів.
+ * Full cycle: initialise WASM -> new Store -> load the text -> build
+ * {nodes, edges}. The Store is part of the result: subgraph.js needs it for
+ * the "honest" complex export built from the original triples.
  */
 export async function parseRdf(data, format) {
   await initOxigraph();

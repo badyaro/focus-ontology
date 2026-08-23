@@ -2,11 +2,8 @@
 <!--
   Fixture with one deliberately malformed IRI ("broken iri with spaces").
   Ontologies in the wild regularly contain a few such IRIs; FOCUS must fall
-  back to lenient parsing instead of refusing the whole file.
-
-  Фікстура з навмисно побитим IRI: «дикі» онтології регулярно містять
-  поодинокі некоректні IRI, і ФОКУС має деградувати до lenient-парсингу,
-  а не відмовлятись від усього файлу.
+  back to lenient parsing instead of refusing the whole file, and must not
+  crash while building the graph view out of it.
 -->
 <rdf:RDF
   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"

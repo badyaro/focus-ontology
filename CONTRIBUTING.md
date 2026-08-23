@@ -8,11 +8,14 @@ ontologies that it fails to load.
 
 - **License.** By contributing you agree that your contribution is licensed
   under the Apache License 2.0, the license of this project (see `LICENSE`).
-- **Languages.** Issues and pull requests are welcome in English or
-  Ukrainian. Source comments and internal documentation are written in
-  Ukrainian; identifiers, log messages and error strings are English.
-  Anything the user sees in the interface must go through `src/i18n.js` and
-  be provided in **both** UK and EN.
+- **Languages.** Source code is English throughout: identifiers, comments,
+  JSDoc, log messages, error messages and test names. Issues and pull
+  requests are welcome in English or Ukrainian.
+  Anything the user sees in the interface is the exception — it must go
+  through `src/i18n.js` and be provided in **both** Ukrainian and English.
+  User-facing documentation exists in both languages as well
+  (`README.md` / `README.uk.md`, `docs/user-guide.en.*` /
+  `docs/user-guide.uk.*`).
 - **No new runtime dependencies.** The tool must keep working from a plain
   static server with no build step. Anything third-party is vendored under
   `vendor/` together with its license file and recorded in `NOTICE`.

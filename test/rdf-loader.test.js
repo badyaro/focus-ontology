@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 /**
- * rdf-loader.test.js — парсинг еталонних фікстур (Turtle і той самий вміст у
- * RDF/XML), замкненість підграфа, побитий IRI не валить ані парсинг, ані
- * побудову графа.
+ * rdf-loader.test.js — parsing of the reference fixtures (Turtle and the same
+ * content in RDF/XML), closure of the graph view, and a malformed IRI
+ * breaking neither the parsing nor the graph construction.
  */
 import "./setup.js";
 import { test } from "node:test";
@@ -25,46 +25,46 @@ async function ensureWasm() {
   wasmInited = true;
 }
 
-test("guessFormat: розширення файлу → формат oxigraph", () => {
+test("guessFormat: file extension -> oxigraph format", () => {
   assert.equal(guessFormat("x.owl"), "rdf");
   assert.equal(guessFormat("x.rdf"), "rdf");
   assert.equal(guessFormat("x.ttl"), "ttl");
   assert.equal(guessFormat("x.jsonld"), "jsonld");
   assert.equal(guessFormat("x.nt"), "nt");
   assert.equal(guessFormat("noext"), "rdf");
-  assert.equal(guessFormat("x.ttl", "rdf"), "rdf", "явний declared має пріоритет над розширенням");
+  assert.equal(guessFormat("x.ttl", "rdf"), "rdf", "an explicit declared format wins over the extension");
 });
 
-test("broken-iri.owl (побитий IRI) — lenient не валить парсинг", async () => {
+test("broken-iri.owl (malformed IRI): lenient parsing survives it", async () => {
   await ensureWasm();
   const data = await readFile(FIXTURES + "broken-iri.owl", "utf-8");
   const store = new oxigraph.Store();
   const { lenient, error } = loadIntoStore(store, data, "rdf");
 
   assert.equal(store.size, 11);
-  assert.equal(lenient, true, "фікстура містить побитий IRI — строгий парсинг мав впасти");
-  assert.match(error, /Invalid IRI code point/, "збережено повідомлення строгого парсингу");
+  assert.equal(lenient, true, "the fixture holds a malformed IRI, so strict parsing must have failed");
+  assert.match(error, /Invalid IRI code point/, "the strict parser message is kept for the UI warning");
 });
 
-test("broken-iri.owl — побитий IRI не стає вузлом і не валить buildGraphView", async () => {
+test("broken-iri.owl: a malformed IRI becomes no node and does not break buildGraphView", async () => {
   await ensureWasm();
   const data = await readFile(FIXTURES + "broken-iri.owl", "utf-8");
   const store = new oxigraph.Store();
   loadIntoStore(store, data, "rdf");
 
   const { nodes, edges } = buildGraphView(store);
-  assert.equal(nodes.length, 4, "три класи + один екземпляр, побитий IRI відкинуто");
+  assert.equal(nodes.length, 4, "three classes plus one individual; the malformed IRI is dropped");
   assert.ok(
     nodes.every((n) => !n.id.includes(" ")),
-    "жоден вузол не містить некоректного IRI"
+    "no node carries a malformed IRI"
   );
   const nodeIds = new Set(nodes.map((n) => n.id));
   for (const e of edges) {
-    assert.ok(nodeIds.has(e.s) && nodeIds.has(e.o), "ребро до відкинутого IRI не має лишатись");
+    assert.ok(nodeIds.has(e.s) && nodeIds.has(e.o), "no edge may point at a dropped IRI");
   }
 });
 
-test("sample-ontology.owl (166 триплетів) — строгий парсинг без lenient", async () => {
+test("sample-ontology.owl (166 triples): strict parsing, no lenient fallback", async () => {
   await ensureWasm();
   const data = await readFile(FIXTURES + "sample-ontology.owl", "utf-8");
   const store = new oxigraph.Store();
@@ -75,7 +75,7 @@ test("sample-ontology.owl (166 триплетів) — строгий парси
   assert.equal(error, null);
 });
 
-test("sample-ontology.ttl (166 триплетів) — той самий вміст у Turtle", async () => {
+test("sample-ontology.ttl (166 triples): the same content in Turtle", async () => {
   await ensureWasm();
   const data = await readFile(FIXTURES + "sample-ontology.ttl", "utf-8");
   const store = new oxigraph.Store();
@@ -86,16 +86,16 @@ test("sample-ontology.ttl (166 триплетів) — той самий вмі�
   assert.equal(error, null);
 });
 
-test("справді невалідний вхід (не RDF узагалі) кидає зрозумілу помилку навіть з lenient", async () => {
+test("genuinely invalid input (not RDF at all) throws a clear error even with lenient", async () => {
   await ensureWasm();
   const store = new oxigraph.Store();
   assert.throws(
-    () => loadIntoStore(store, "це не RDF { } <><><>", "ttl"),
-    /Не вдалося розпарсити RDF/
+    () => loadIntoStore(store, "this is not RDF { } <><><>", "ttl"),
+    /Failed to parse RDF/
   );
 });
 
-test("buildGraphView: замкненість — жодне ребро не веде за межі набору вузлів", async () => {
+test("buildGraphView: closure — no edge leads outside the node set", async () => {
   await ensureWasm();
   const data = await readFile(FIXTURES + "sample-ontology.ttl", "utf-8");
   const store = new oxigraph.Store();
@@ -103,14 +103,14 @@ test("buildGraphView: замкненість — жодне ребро не ве
   const { nodes, edges } = buildGraphView(store);
 
   const nodeIds = new Set(nodes.map((n) => n.id));
-  assert.ok(nodes.length > 0 && edges.length > 0, "тестовий файл має і вузли, і ребра");
+  assert.ok(nodes.length > 0 && edges.length > 0, "the fixture must yield both nodes and edges");
   for (const e of edges) {
-    assert.ok(nodeIds.has(e.s), `ребро ${e.s} -> ${e.o}: суб'єкт поза набором вузлів`);
-    assert.ok(nodeIds.has(e.o), `ребро ${e.s} -> ${e.o}: об'єкт поза набором вузлів`);
+    assert.ok(nodeIds.has(e.s), `edge ${e.s} -> ${e.o}: subject outside the node set`);
+    assert.ok(nodeIds.has(e.o), `edge ${e.s} -> ${e.o}: object outside the node set`);
   }
 });
 
-test("buildGraphView: стандартний OWL/RDF/RDFS/XSD-словник не стає вузлами графа", async () => {
+test("buildGraphView: the standard OWL/RDF/RDFS/XSD vocabulary never becomes a node", async () => {
   await ensureWasm();
   const data = await readFile(FIXTURES + "sample-ontology.ttl", "utf-8");
   const store = new oxigraph.Store();
@@ -126,12 +126,12 @@ test("buildGraphView: стандартний OWL/RDF/RDFS/XSD-словник н�
   for (const n of nodes) {
     assert.ok(
       !vocabPrefixes.some((p) => n.id.startsWith(p)),
-      `${n.id} — стандартний словник не має ставати вузлом`
+      `${n.id}: standard vocabulary must not become a node`
     );
   }
 });
 
-test("buildGraphView: усі вузли мають kind із дозволеної множини", async () => {
+test("buildGraphView: every node carries a kind from the allowed set", async () => {
   await ensureWasm();
   const data = await readFile(FIXTURES + "sample-ontology.ttl", "utf-8");
   const store = new oxigraph.Store();
@@ -140,10 +140,10 @@ test("buildGraphView: усі вузли мають kind із дозволено�
 
   const allowed = new Set(["class", "instance", "property"]);
   for (const n of nodes) {
-    assert.ok(allowed.has(n.kind), `невідомий kind: ${n.kind}`);
+    assert.ok(allowed.has(n.kind), `unknown kind: ${n.kind}`);
   }
 });
 
-test("MAX_RENDER_NODES збігається з еталонним порогом читабельності", () => {
+test("MAX_RENDER_NODES matches the reference readability threshold", () => {
   assert.equal(MAX_RENDER_NODES, 300);
 });

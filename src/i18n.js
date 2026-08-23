@@ -2,12 +2,13 @@
 // SPDX-License-Identifier: Apache-2.0
 
 /**
- * i18n.js — двомовний (UK/EN) словник рядків UI ФОКУСа.
+ * i18n.js — the bilingual (UK/EN) dictionary of FOCUS interface strings.
  *
- * Жодного зовнішнього фреймворку: `t(key, vars)` повертає рядок поточної мови
- * з підстановкою `{ім'я}`-плейсхолдерів; `applyStaticI18n()` проставляє текст
- * усім елементам з `data-i18n*`-атрибутами. Мова зберігається в
- * `localStorage`, дефолт — за `navigator.language` з фолбеком на українську.
+ * No external framework: `t(key, vars)` returns the string for the current
+ * language with `{name}` placeholders substituted, and `applyStaticI18n()`
+ * fills in the text of every element carrying a `data-i18n*` attribute. The
+ * language is stored in `localStorage`; the default comes from
+ * `navigator.language`, falling back to Ukrainian.
  */
 
 const STORAGE_KEY = "focus_lang";
@@ -227,7 +228,7 @@ const translations = {
 
 let currentLang = null;
 
-/** Визначає мову за замовчуванням: збережена → navigator.language → 'uk'. */
+/** Picks the default language: the stored one -> navigator.language -> 'uk'. */
 export function detectDefaultLang() {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
@@ -241,13 +242,13 @@ export function detectDefaultLang() {
   return "uk";
 }
 
-/** Поточна активна мова (ліниво ініціалізується з detectDefaultLang). */
+/** The currently active language, initialised lazily from detectDefaultLang. */
 export function getLang() {
   if (currentLang === null) currentLang = detectDefaultLang();
   return currentLang;
 }
 
-/** Перемикає мову, зберігає вибір у localStorage, оновлює `<html lang>`. */
+/** Switches the language, stores the choice in localStorage and updates `<html lang>`. */
 export function setLang(lang) {
   if (lang !== "uk" && lang !== "en") return;
   currentLang = lang;
@@ -259,7 +260,7 @@ export function setLang(lang) {
   document.documentElement.lang = lang;
 }
 
-/** Переклад рядка за ключем з підстановкою `{плейсхолдерів}` зі `vars`. */
+/** Translation for a key, with `{placeholders}` substituted from `vars`. */
 export function t(key, vars) {
   const dict = translations[getLang()] || translations.uk;
   let str = dict[key] ?? translations.uk[key] ?? key;
@@ -271,7 +272,7 @@ export function t(key, vars) {
   return str;
 }
 
-/** Проставляє переклад усім елементам з data-i18n(-placeholder|-title) у root. */
+/** Applies translations to every data-i18n(-placeholder|-title) element under root. */
 export function applyStaticI18n(root = document) {
   root.querySelectorAll("[data-i18n]").forEach((el) => {
     el.textContent = t(el.getAttribute("data-i18n"));

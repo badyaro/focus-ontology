@@ -1,10 +1,9 @@
 # Sample ontology for the FOCUS test suite.
-# Небольша синтетична онтологія наукових публікацій, створена спеціально для
-# тестів ФОКУСа: класи, підкласи, властивості, екземпляри, двомовні мітки,
-# skos:definition. Авторська, поширюється на умовах Apache-2.0 разом із кодом.
 #
-# Synthetic scholarly-publishing ontology written for the FOCUS test suite.
-# Original work, distributed under Apache-2.0 together with the code.
+# A small synthetic scholarly-publishing ontology written specifically for
+# these tests: classes, subclasses, properties, individuals, bilingual labels
+# and skos:definition. Original work, distributed under Apache-2.0 together
+# with the code.
 
 @prefix ex:   <https://example.org/focus/sample#> .
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .

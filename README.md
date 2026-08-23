@@ -91,6 +91,11 @@ that, running the test suite first.
 npm test                        # node:test, no external dependencies
 ```
 
+The source code is English throughout — identifiers, comments, error
+messages, test names. The two interface languages live in `src/i18n.js`, and
+every user-visible string goes through it; see
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
 Node 18+ (tested on 18.19.1). The browser always provides the Web Crypto API;
 tests on Node need the polyfill in `test/setup.js`, because oxigraph calls
 `crypto.getRandomValues` even when the test itself does not.

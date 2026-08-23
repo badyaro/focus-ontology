@@ -2,19 +2,20 @@
 // SPDX-License-Identifier: Apache-2.0
 
 /**
- * app.js — головний модуль ФОКУСа: UI без бекенду. Парсинг і експорт —
- * локальні `rdf-loader.js` / `subgraph.js`, жодних серверних викликів.
+ * app.js — the main FOCUS module: the whole UI, with no backend. Parsing and
+ * export go through the local `rdf-loader.js` / `subgraph.js`; there are no
+ * server calls at all.
  *
- * Тут — логіка 8 операцій контекстного меню, панелей і збережених наборів
- * сесії; рядки інтерфейсу — через i18n.js.
+ * This file holds the logic of the eight context-menu operations, the panels
+ * and the per-session saved sets; every visible string goes through i18n.js.
  *
- * Стан тримається повністю на клієнті:
+ * All state lives in the browser:
  *   nodesById    — {id: {id, label, labelLang, kind, attrs}}
  *   edgesList    — [{s, p, o, type}]
- *   graphStore   — оригінальний oxigraph.Store (для "чесного" складного
- *                  експорту)
- *   selectedIds  — Set виділених id
- *   currentConceptId — "поточний концепт" (останній клікнутий вузол)
+ *   graphStore   — the original oxigraph.Store (for the "honest" complex
+ *                  export)
+ *   selectedIds  — Set of selected ids
+ *   currentConceptId — the "current concept" (the node clicked last)
  */
 
 "use strict";
@@ -24,21 +25,21 @@ import { parseRdf, guessFormat, MAX_RENDER_NODES } from "./rdf-loader.js";
 import { exportSelectionSimple, exportSubgraph, SUBGRAPH_FORMATS } from "./subgraph.js";
 
 // ---------------------------------------------------------------------------
-// Стан
+// State
 // ---------------------------------------------------------------------------
 
 let nodesById = {}; // id -> node {id, label, labelLang, kind, attrs}
 let edgesList = []; // [{s, p, o, type}]
-let graphStore = null; // оригінальний oxigraph.Store останнього завантаженого файлу
+let graphStore = null; // the original oxigraph.Store of the last loaded file
 let network = null; // vis.Network instance
-let nodeDataset = null; // vis.DataSet вузлів
-let edgeDataset = null; // vis.DataSet ребер
+let nodeDataset = null; // vis.DataSet of nodes
+let edgeDataset = null; // vis.DataSet of edges
 
 let selectedIds = new Set();
 let currentConceptId = null;
-let labelsAlways = true; // режим підписів: true='завжди', false='за кліком'
-let highlightedEdgeIds = new Set(); // підсвічені ребра (операції 7/8)
-let onlySelectedMode = false; // фільтр графа: показувати лише виділені вузли
+let labelsAlways = true; // label mode: true = always, false = on click
+let highlightedEdgeIds = new Set(); // highlighted edges (operations 7 and 8)
+let onlySelectedMode = false; // graph filter: show only the selected nodes
 
 const SAVED_SETS_KEY = "focus_saved_sets";
 
@@ -61,7 +62,7 @@ const SUBGRAPH_FORMAT_KEYS = [
 ];
 
 // ---------------------------------------------------------------------------
-// Ініціалізація
+// Initialisation
 // ---------------------------------------------------------------------------
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -130,7 +131,7 @@ function escapeHtml(str) {
 }
 
 // ---------------------------------------------------------------------------
-// Мова інтерфейсу
+// Interface language
 // ---------------------------------------------------------------------------
 
 function setActiveLangButtons() {
@@ -139,8 +140,8 @@ function setActiveLangButtons() {
   });
 }
 
-/** Перемикає мову і перемальовує всі перекладені частини UI (статичні й динамічні). */
-/** Наводить посилання «Довідка» на посібник тією мовою, яку обрано в інтерфейсі. */
+/** Switches the language and redraws every translated part of the UI, static and dynamic. */
+/** Points the Help link at the user guide in the language chosen in the interface. */
 function _syncHelpLink() {
   const link = document.getElementById("focus-help-link");
   if (!link) return;
@@ -173,10 +174,10 @@ function focusSetLang(lang) {
 }
 
 // ---------------------------------------------------------------------------
-// Завантаження файлу (локальний парсинг, без сервера)
+// File loading (parsed locally, no server involved)
 // ---------------------------------------------------------------------------
 
-/** Завантажити файл: читання в браузері → rdf-loader.parseRdf (oxigraph WASM). */
+/** Loads a file: read it in the browser, then rdf-loader.parseRdf (oxigraph WASM). */
 async function focusLoadFile() {
   const input = document.getElementById("focus-file-input");
   if (!input.files || input.files.length === 0) {
@@ -199,7 +200,7 @@ async function focusLoadFile() {
   }
 }
 
-/** Обробити результат parseRdf: заповнити стан і намалювати граф. */
+/** Handles a parseRdf result: fills in the state and draws the graph. */
 function handleParsed(result) {
   nodesById = {};
   result.nodes.forEach(function (n) {
@@ -234,7 +235,7 @@ function handleParsed(result) {
 }
 
 // ---------------------------------------------------------------------------
-// Рендер графа
+// Graph rendering
 // ---------------------------------------------------------------------------
 
 function _kindStyle(kind) {
@@ -244,11 +245,11 @@ function _kindStyle(kind) {
   if (kind === "property") {
     return { shape: "diamond", size: 14, color: { background: "#f59e0b", border: "#d97706" }, font: { color: "#1a1a2e", size: 12 } };
   }
-  // instance (дефолт)
+  // instance (default)
   return { shape: "dot", size: 11, color: { background: "#10b981", border: "#059669" }, font: { color: "#1a1a2e", size: 12 } };
 }
 
-/** Побудувати повний vis-node з урахуванням kind + стану (виділено/поточний). */
+/** Builds a full vis node from its kind and state (selected / current). */
 function _buildVisNode(node) {
   const style = _kindStyle(node.kind);
   const isSelected = selectedIds.has(node.id);
@@ -290,8 +291,8 @@ function _buildVisEdge(edge, idx) {
     color: { color: highlighted ? "#ef4444" : "#cbd5e1", opacity: highlighted ? 1 : 0.6 },
     width: highlighted ? 2.5 : 1,
     smooth: { type: "continuous" },
-    // У режимі «тільки виділені» ребро лишається видимим, лише якщо обидва
-    // кінці виділені (інакше воно вело б у порожнечу).
+    // In "selected only" mode an edge stays visible only when both of its
+    // ends are selected; otherwise it would lead into nothing.
     hidden: onlySelectedMode && !(selectedIds.has(edge.s) && selectedIds.has(edge.o)),
   };
 }
@@ -362,10 +363,10 @@ function renderGraph() {
 }
 
 // ---------------------------------------------------------------------------
-// Клік по вузлу / ребру
+// Clicks on a node / an edge
 // ---------------------------------------------------------------------------
 
-/** Найпростіша дія: клік по вузлу = поточний концепт + toggle-виділення. */
+/** The simplest action: clicking a node makes it current and toggles its selection. */
 function onNodeClick(nodeId) {
   const prevCurrent = currentConceptId;
   currentConceptId = nodeId;
@@ -398,7 +399,7 @@ function onEdgeClick(edgeIdx) {
 }
 
 // ---------------------------------------------------------------------------
-// Оновлення вигляду вузлів/ребер після зміни стану
+// Refreshing node/edge appearance after a state change
 // ---------------------------------------------------------------------------
 
 function refreshNodeVisual(nodeId) {
@@ -415,7 +416,7 @@ function refreshAllVisuals() {
 }
 
 // ---------------------------------------------------------------------------
-// Панель деталей поточного концепта
+// Details panel of the current concept
 // ---------------------------------------------------------------------------
 
 function updateDetailPanel() {
@@ -471,7 +472,7 @@ function updateDetailPanel() {
   panel.innerHTML = html;
 }
 
-/** Клік на посилання у панелі деталей — робить вузол поточним і фокусує граф. */
+/** A link in the details panel makes that node current and focuses the graph on it. */
 function focusJumpTo(nodeId) {
   if (!nodesById[nodeId]) return;
   const prevCurrent = currentConceptId;
@@ -486,15 +487,16 @@ function focusJumpTo(nodeId) {
 }
 
 // ---------------------------------------------------------------------------
-// Панель виділення
+// Selection panel
 // ---------------------------------------------------------------------------
 
 function updateSelectedListPanel() {
   document.getElementById("focus-selected-header").textContent = t("selected_header", { n: selectedIds.size });
   const list = document.getElementById("focus-selected-list");
 
-  // У режимі «тільки виділені» будь-яка зміна виділення міняє видимість вузлів
-  // і ребер. Порожнє виділення сховало б увесь граф — тому режим вимикається.
+  // In "selected only" mode any change of the selection changes node and edge
+  // visibility. An empty selection would hide the whole graph, so the mode is
+  // switched off instead.
   if (onlySelectedMode) {
     if (selectedIds.size === 0) {
       onlySelectedMode = false;
@@ -533,10 +535,10 @@ function focusClearSelection() {
 }
 
 // ---------------------------------------------------------------------------
-// Допоміжні функції для операцій контекстного меню
+// Helpers for the context-menu operations
 // ---------------------------------------------------------------------------
 
-/** Toggle: якщо ВСІ id вже виділені — зняти відмітку з усіх; інакше — виділити всі. */
+/** Toggle: if ALL ids are already selected, deselect them all; otherwise select them all. */
 function toggleSelectSet(idSet) {
   if (idSet.size === 0) {
     _setStatus(t("msg_no_concepts_for_op"), true);
@@ -637,7 +639,7 @@ function showRelationsPanel(edgeIdxList) {
 }
 
 // ---------------------------------------------------------------------------
-// Контекстне меню (8 операцій)
+// Context menu (eight operations)
 // ---------------------------------------------------------------------------
 
 function hideContextMenus() {
@@ -740,7 +742,7 @@ function openContextMenu(x, y) {
   menu.style.top = y + "px";
   menu.style.display = "block";
 
-  // Не виходити за межі вікна
+  // Keep the menu inside the viewport
   const rect = menu.getBoundingClientRect();
   if (rect.right > window.innerWidth) menu.style.left = Math.max(0, window.innerWidth - rect.width - 8) + "px";
   if (rect.bottom > window.innerHeight) menu.style.top = Math.max(0, window.innerHeight - rect.height - 8) + "px";
@@ -773,7 +775,7 @@ function openTypeSubmenu(x, y, types, onPick) {
 }
 
 // ---------------------------------------------------------------------------
-// Підписи вузлів: завжди / за кліком
+// Node labels: always visible / on click
 // ---------------------------------------------------------------------------
 
 function focusToggleLabelsMode() {
@@ -784,10 +786,10 @@ function focusToggleLabelsMode() {
 }
 
 // ---------------------------------------------------------------------------
-// Фільтр «тільки виділені»
+// The "selected only" filter
 // ---------------------------------------------------------------------------
 
-/** Показує лише виділені концепти (і ребра між ними) або повертає весь граф. */
+/** Shows only the selected concepts (and the edges between them), or restores the whole graph. */
 function focusToggleOnlySelected() {
   if (!onlySelectedMode && selectedIds.size === 0) {
     _setStatus(t("msg_only_selected_needs_selection"), true);
@@ -830,14 +832,14 @@ function focusToggleFullscreen() {
 }
 
 // ---------------------------------------------------------------------------
-// Експорт: простий список / складний підграф — локально, без сервера
+// Export: simple list / complex subgraph — locally, without a server
 // ---------------------------------------------------------------------------
 
 function currentExportMode() {
   return document.querySelector('input[name="focus-export-mode"]:checked').value;
 }
 
-/** Перебудовує опції формату експорту відповідно до режиму (simple/subgraph) і мови. */
+/** Rebuilds the export format options for the current mode (simple/subgraph) and language. */
 function renderExportFormatOptions() {
   const mode = currentExportMode();
   const select = document.getElementById("focus-export-format");
@@ -853,7 +855,7 @@ function renderExportFormatOptions() {
   if (options.some(([v]) => v === prevValue)) select.value = prevValue;
 }
 
-/** Санітизація імені файлу від користувача (Unicode-безпечна, як старий `_safe_filename`). */
+/** Sanitises a user-supplied file name (Unicode-safe). */
 function safeFilename(name) {
   const cleaned = Array.from(name)
     .filter((c) => /[\p{L}\p{N}\-_ ]/u.test(c))
@@ -862,7 +864,7 @@ function safeFilename(name) {
   return cleaned || "focus_selection";
 }
 
-/** Формує файл виділення (Blob) і запускає завантаження через `<a download>`. */
+/** Builds the selection file as a Blob and triggers a download through `<a download>`. */
 function doExportAndDownload(mode, format, name, idsArray) {
   _setStatus(t("status_building_file"), false);
   const selectedSet = new Set(idsArray);
@@ -880,7 +882,7 @@ function doExportAndDownload(mode, format, name, idsArray) {
       ext = SUBGRAPH_FORMATS[format].ext;
       mediaType = format === "turtle" ? "text/turtle" : "application/rdf+xml";
     } else {
-      throw new Error(`mode має бути 'simple' або 'subgraph' (отримано ${mode})`);
+      throw new Error(`mode must be 'simple' or 'subgraph' (got ${mode})`);
     }
 
     const filename = safeFilename(name) + ext;
@@ -920,9 +922,9 @@ async function focusSaveSelection() {
 }
 
 // ---------------------------------------------------------------------------
-// Набори за сесію (sessionStorage) — повторне завантаження без повторного
-// вибору виділення. Прив'язані до того самого файлу в пам'яті сторінки:
-// після перезавантаження сторінки nodesById порожній.
+// Per-session sets (sessionStorage) — a way to re-download a selection
+// without picking it again. They are tied to the file currently in the page's
+// memory: after a page reload nodesById is empty.
 // ---------------------------------------------------------------------------
 
 function loadSavedSets() {
@@ -968,8 +970,8 @@ function focusRedownload(idx) {
 }
 
 // ---------------------------------------------------------------------------
-// Функції, потрібні з інлайн-обробників у динамічно згенерованому HTML
-// (панель деталей, список виділення, збережені набори).
+// Functions called from inline handlers in dynamically generated HTML
+// (details panel, selection list, saved sets).
 // ---------------------------------------------------------------------------
 
 window.focusJumpTo = focusJumpTo;

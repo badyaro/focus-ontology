@@ -2,7 +2,7 @@
   "name": "focus",
   "private": true,
   "type": "module",
-  "description": "ФОКУС — інтерактивний відбір підмножини OWL/RDF-онтологій у браузері (без бекенду, без бандлера)",
+  "description": "FOCUS — interactive extraction of OWL/RDF ontology subsets in the browser (no backend, no bundler)",
   "scripts": {
     "test": "node --test test/"
   },
