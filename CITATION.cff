@@ -11,6 +11,7 @@ type: software
 authors:
   - family-names: "Boiko"
     given-names: "Oleksii"
+    orcid: "https://orcid.org/0009-0009-3186-4526"
     affiliation: "Institute of Software Systems, National Academy of Sciences of Ukraine"
 repository-code: "https://github.com/badyaro/focus-ontology"
 url: "https://badyaro.github.io/focus-ontology/"
